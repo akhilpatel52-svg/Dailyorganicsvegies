@@ -281,6 +281,15 @@
             </div>
         </section>
 
+        
+        <section id="myOrdersSection" class="bg-white rounded-2xl border border-green-200 shadow-md overflow-hidden">
+            <div class="bg-organic-700 text-white px-4 sm:px-5 py-3.5 flex items-center justify-between">
+                <h2 class="text-base sm:text-lg font-extrabold">🧾 મારા ઓર્ડર (My Orders)</h2>
+                <span id="myOrdersCount" class="bg-white/20 text-xs font-extrabold px-2.5 py-1 rounded-full">0</span>
+            </div>
+            <div id="myOrdersList" class="p-4 sm:p-5 space-y-3"></div>
+        </section>
+
         <!-- ==================== FOOTER WITH ADMIN BUTTON ==================== -->
         <footer class="pt-6 pb-4 text-center space-y-2 text-xs text-slate-500">
             <p class="font-medium text-slate-600">🌿 Daily Organic — શુદ્ધ ઔર તાજ઼ા, રોજ઼ સુબહ આપકે દ્વાર</p>
@@ -554,7 +563,7 @@
             initCarousel();
             renderVegetables();
             renderCart();
-            updateCustomerUI();
+            updateCustomerUI(); renderMyOrders();
 
             // Show customer modal automatically on first visit
             if (!customer || !customer.phone || !customer.address) {
@@ -1097,6 +1106,22 @@
         }
 
         // ---------- WHATSAPP ORDER CONFIRMATION ----------
+        
+        function renderMyOrders() {
+            let orders=[]; try{orders=JSON.parse(localStorage.getItem("organic_store_orders")||"[]");}catch(e){}
+            const list=document.getElementById("myOrdersList");
+            const cnt=document.getElementById("myOrdersCount");
+            if(!list) return;
+            if(cnt) cnt.textContent=orders.length;
+            if(!orders.length){list.innerHTML='<p class="text-sm text-slate-400 text-center py-4">હજી કોઈ ઓર્ડર નથી. (No orders yet)</p>';return;}
+            list.innerHTML=orders.slice().reverse().map(o=>`
+              <div class="border border-slate-200 rounded-xl p-3">
+                <div class="flex justify-between text-xs text-slate-500"><span>${o.date}</span><span class="font-bold text-organic-700">₹${o.grandTotal}</span></div>
+                <div class="text-sm mt-1">${o.items.map(i=>`${i.hi} (${i.en}) - ${i.weight} = ₹${i.price}`).join("<br>")}</div>
+                <div class="text-xs text-slate-500 mt-1">ડિલિવરી: ${o.deliveryCharge===0?"FREE":"₹"+o.deliveryCharge} • કુલ વજન: ${o.totalWeight}</div>
+              </div>`).join("");
+        }
+
         function confirmOrderWhatsApp() {
             if (cart.length === 0) {
                 showToast("કૃપયા પહલે કાર્ટ મેં કોઈ સબ્જ઼ી જોડ઼ેં!", true);
@@ -1138,7 +1163,16 @@
 
             const cleanOwnerPhone = ownerPhone.replace(/\D/g, "");
             const url = `https://wa.me/${cleanOwnerPhone}?text=${encodeURIComponent(message)}`;
+            // Save order history, then empty cart
+            try {
+                const orders=JSON.parse(localStorage.getItem("organic_store_orders")||"[]");
+                orders.push({date:new Date().toLocaleString("gu-IN"), grandTotal, deliveryCharge, totalWeight:formatWeight(totalGrams),
+                  items:cart.map(item=>{const veg=vegetables.find(v=>v.id===item.id);const count=item.qtyCount||1;const g=item.grams*count;return{hi:item.hi,en:item.en,weight:formatWeight(g),price:calculatePrice(veg?veg.price:0,g)};})});
+                localStorage.setItem("organic_store_orders",JSON.stringify(orders));
+            } catch(e) {}
             window.open(url, "_blank");
+            cart=[]; saveCart(); renderCart(); renderMyOrders();
+            showToast("✅ ઓર્ડર મોકલાયો! કાર્ટ ખાલી થઈ ગયું.");
         }
 
         // ---------- ADMIN PANEL (UPDATE DAILY PRICES & OWNER PHONE) ----------
