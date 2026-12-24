@@ -1,728 +1,1212 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Daily Organic — Organic Vegetables Store</title>
-  <style>
-    :root {
-      --bg: #f6f8f4;
-      --surface: #ffffff;
-      --surface-alt: #eef3ea;
-      --text: #1b281e;
-      --muted: #526456;
-      --primary: #2d6a4f;
-      --primary-hover: #1f4e39;
-      --accent: #74c69d;
-      --border: #dce5d8;
-      --danger: #b5342b;
-      --shadow: 0 8px 24px rgba(27, 40, 30, 0.08);
-      --radius: 14px;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Organic | Fresh Vegetables</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Devanagari + Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Devanagari"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        organic: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                        },
+                        cream: '#f6fbf6',
+                    }
+                }
+            }
+        }
+    </script>
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0.9rem 1.25rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      font-weight: 700;
-      font-size: 1.15rem;
-      color: var(--primary);
-      text-decoration: none;
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .btn {
-      border: none;
-      border-radius: 10px;
-      padding: 0.6rem 1rem;
-      font-weight: 600;
-      font-size: 0.92rem;
-      cursor: pointer;
-      transition: background 0.15s ease, transform 0.1s ease;
-    }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-hover);
-    }
-
-    .btn-outline {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-outline:hover {
-      background: var(--surface-alt);
-    }
-
-    .cart-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 22px;
-      height: 22px;
-      padding: 0 6px;
-      border-radius: 999px;
-      background: var(--accent);
-      color: var(--text);
-      font-size: 0.78rem;
-      font-weight: 700;
-      margin-left: 0.35rem;
-    }
-
-    .hero {
-      max-width: 1180px;
-      margin: 1.5rem auto;
-      padding: 0 1.25rem;
-    }
-
-    .hero-card {
-      background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 60%, #40916c 100%);
-      color: #fff;
-      border-radius: 20px;
-      padding: 2.5rem 2rem;
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 1.5rem;
-      align-items: center;
-      box-shadow: var(--shadow);
-    }
-
-    .hero-card h1 {
-      font-size: clamp(1.8rem, 3.2vw, 2.6rem);
-      line-height: 1.15;
-      margin-bottom: 0.75rem;
-    }
-
-    .hero-card p {
-      color: rgba(255, 255, 255, 0.9);
-      max-width: 48ch;
-      margin-bottom: 1.25rem;
-    }
-
-    .hero-highlights {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.75rem;
-    }
-
-    .highlight {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 12px;
-      padding: 0.85rem 1rem;
-      font-size: 0.9rem;
-    }
-
-    .controls {
-      max-width: 1180px;
-      margin: 1.5rem auto 1rem;
-      padding: 0 1.25rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-
-    .categories {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .chip {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 0.45rem 0.85rem;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .chip.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-
-    .search-input {
-      min-width: 240px;
-      padding: 0.55rem 0.9rem;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 0.92rem;
-    }
-
-    .grid {
-      max-width: 1180px;
-      margin: 0 auto 3rem;
-      padding: 0 1.25rem;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 1.15rem;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.1rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 0.85rem;
-      box-shadow: 0 2px 10px rgba(27, 40, 30, 0.04);
-    }
-
-    .thumb {
-      height: 118px;
-      border-radius: 10px;
-      background: var(--surface-alt);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 3.1rem;
-    }
-
-    .meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.78rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      font-weight: 600;
-    }
-
-    .card h2 {
-      font-size: 1.08rem;
-      margin-top: 0.2rem;
-    }
-
-    .card p {
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    .card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      padding-top: 0.4rem;
-      border-top: 1px solid var(--border);
-    }
-
-    .price {
-      font-weight: 700;
-      font-size: 1rem;
-    }
-
-    .price small {
-      font-weight: 400;
-      color: var(--muted);
-      font-size: 0.8rem;
-    }
-
-    /* Drawer & Modal */
-    .backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 25, 18, 0.45);
-      display: none;
-      justify-content: flex-end;
-      z-index: 40;
-    }
-
-    .backdrop.open {
-      display: flex;
-    }
-
-    .drawer {
-      width: min(420px, 100vw);
-      background: var(--surface);
-      height: 100%;
-      padding: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      box-shadow: -8px 0 30px rgba(0, 0, 0, 0.16);
-    }
-
-    .drawer-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.75rem;
-    }
-
-    .cart-items {
-      flex: 1;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .cart-item {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.75rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.6rem;
-    }
-
-    .qty-controls {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
-    .qty-btn {
-      width: 26px;
-      height: 26px;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      cursor: pointer;
-      font-weight: 700;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 25, 18, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-      z-index: 50;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal {
-      width: min(460px, 100%);
-      background: var(--surface);
-      border-radius: 16px;
-      padding: 1.5rem;
-      box-shadow: var(--shadow);
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-      margin-bottom: 0.85rem;
-    }
-
-    .field label {
-      font-size: 0.86rem;
-      font-weight: 600;
-    }
-
-    .field input {
-      padding: 0.6rem 0.75rem;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      font-size: 0.94rem;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 1.25rem;
-      left: 50%;
-      transform: translateX(-50%) translateY(120%);
-      background: var(--text);
-      color: #fff;
-      padding: 0.65rem 1.1rem;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      transition: transform 0.25s ease;
-      z-index: 60;
-    }
-
-    .toast.show {
-      transform: translateX(-50%) translateY(0);
-    }
-
-    @media (max-width: 780px) {
-      .hero-card {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #f6fbf6;
+            font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Hide scrollbars cleanly */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Smooth banner transition */
+        .carousel-track {
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        /* Subtle toast animation */
+        @keyframes slideUpFade {
+            0% { transform: translate(-50%, 20px); opacity: 0; }
+            15% { transform: translate(-50%, 0); opacity: 1; }
+            85% { transform: translate(-50%, 0); opacity: 1; }
+            100% { transform: translate(-50%, -10px); opacity: 0; }
+        }
+        .toast-animate {
+            animation: slideUpFade 2.2s ease forwards;
+        }
+    </style>
 </head>
-<body>
-  <header>
-    <div class="nav">
-      <a class="brand" href="#">🌿 Daily Organic</a>
-      <div class="nav-actions">
-        <button class="btn btn-outline" id="openCartBtn" type="button">
-          Basket <span class="cart-badge" id="cartCount">0</span>
-        </button>
-      </div>
-    </div>
-  <div style="text-align:center;padding:0.4rem;background:#eef3ea;font-weight:600;">Order on WhatsApp: <a href="https://wa.me/918128146802" target="_blank" rel="noopener">+91 81281 46802</a></div>
-  </header>
+<body class="text-slate-800 pb-24">
 
-  <section class="hero">
-    <div class="hero-card">
-      <div>
-        <h1>Certified organic produce, harvested at peak flavor.</h1>
-        <p>
-          Direct-from-farm leafy greens, roots, herbs, and heirloom vegetables packed
-          without synthetic pesticides.
-        </p>
-        <button class="btn btn-outline" id="shopNowBtn" type="button">Browse Harvest</button>
-      </div>
-      <div class="hero-highlights">
-        <div class="highlight"><strong>100% Organic</strong><br />Soil-first cultivation</div>
-        <div class="highlight"><strong>Same-Day Pack</strong><br />Chilled local dispatch</div>
-        <div class="highlight"><strong>Seasonal Picks</strong><br />Rotated weekly</div>
-        <div class="highlight"><strong>Zero Plastic</strong><br />Compostable wraps</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="controls" id="catalogControls">
-    <div class="categories" id="categoryChips"></div>
-    <input
-      class="search-input"
-      id="searchInput"
-      type="search"
-      placeholder="Search vegetables..."
-      aria-label="Search vegetables"
-    />
-  </section>
-
-  <main class="grid" id="productGrid"></main>
-
-  <!-- Cart Drawer -->
-  <div class="backdrop" id="cartBackdrop" aria-hidden="true">
-    <aside class="drawer" role="dialog" aria-label="Shopping basket">
-      <div class="drawer-header">
-        <h2>Your Basket</h2>
-        <button class="btn btn-outline" id="closeCartBtn" type="button">Close</button>
-      </div>
-      <div class="cart-items" id="cartItems"></div>
-      <div style="border-top: 1px solid var(--border); padding-top: 0.85rem;">
-        <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:0.75rem;">
-          <span>Subtotal</span>
-          <span id="cartSubtotal">$0.00</span>
-        </div>
-        <button class="btn btn-primary" id="checkoutBtn" style="width:100%;" type="button">
-          Proceed to Checkout
-        </button>
-      </div>
-    </aside>
-  </div>
-
-  <!-- Checkout Modal -->
-  <div class="modal-backdrop" id="checkoutModal" aria-hidden="true">
-    <div class="modal" role="dialog" aria-label="Checkout">
-      <h2 style="margin-bottom:0.4rem;">Delivery Details</h2>
-      <p style="color:var(--muted); font-size:0.9rem; margin-bottom:1rem;">
-        Order WhatsApp par jayega: +91 81281 46802
-      </p>
-      <form id="checkoutForm">
-        <div class="field">
-          <label for="customerName">Full name</label>
-          <input id="customerName" required placeholder="Alex Rivera" />
-        </div>
-        <div class="field">
-          <label for="customerAddress">Delivery address</label>
-          <input id="customerAddress" required placeholder="142 Meadow Lane" />
-        </div>
-        <div class="field">
-          <label for="deliverySlot">Preferred window</label>
-          <input id="deliverySlot" value="Tomorrow, 7:00 AM – 10:00 AM" required />
-        </div>
-        <div style="display:flex; gap:0.6rem; justify-content:flex-end; margin-top:1rem;">
-          <button class="btn btn-outline" id="cancelCheckoutBtn" type="button">Cancel</button>
-          <button class="btn btn-primary" type="submit">Place Order</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <script>
-    const PRODUCTS = [
-      { id: 1, name: "Baby Spinach", category: "Leafy Greens", price: 3.49, unit: "250g", emoji: "🥬", desc: "Tender triple-washed leaves for salads and sautés." },
-      { id: 2, name: "Rainbow Carrots", category: "Roots", price: 2.99, unit: "500g", emoji: "🥕", desc: "Crisp purple, yellow, and orange heirloom roots." },
-      { id: 3, name: "Heirloom Tomatoes", category: "Fruiting", price: 4.89, unit: "500g", emoji: "🍅", desc: "Sun-ripened vine tomatoes with rich acidity." },
-      { id: 4, name: "Broccoli Crowns", category: "Brassicas", price: 3.29, unit: "400g", emoji: "🥦", desc: "Tight florets and sweet, peelable stems." },
-      { id: 5, name: "Sweet Basil Bunch", category: "Herbs", price: 2.29, unit: "bunch", emoji: "🌿", desc: "Aromatic Genovese basil cut fresh for pesto." },
-      { id: 6, name: "Red Bell Peppers", category: "Fruiting", price: 4.25, unit: "3 pack", emoji: "🫑", desc: "Crunchy, naturally sweet peppers for roasting." },
-      { id: 7, name: "Yukon Gold Potatoes", category: "Roots", price: 3.99, unit: "1 kg", emoji: "🥔", desc: "Creamy, buttery all-purpose tubers." },
-      { id: 8, name: "Tuscan Kale", category: "Leafy Greens", price: 3.15, unit: "bunch", emoji: "🥗", desc: "Dark dimpled leaves ideal for soups and chips." }
-    ];
-
-    const CATEGORIES = ["All", ...new Set(PRODUCTS.map((p) => p.category))];
-
-    let activeCategory = "All";
-    let searchQuery = "";
-    let cart = JSON.parse(localStorage.getItem("vh_cart") || "{}");
-
-    const gridEl = document.getElementById("productGrid");
-    const chipsEl = document.getElementById("categoryChips");
-    const searchEl = document.getElementById("searchInput");
-    const cartCountEl = document.getElementById("cartCount");
-    const cartItemsEl = document.getElementById("cartItems");
-    const cartSubtotalEl = document.getElementById("cartSubtotal");
-    const cartBackdrop = document.getElementById("cartBackdrop");
-    const checkoutModal = document.getElementById("checkoutModal");
-    const toastEl = document.getElementById("toast");
-
-    function showToast(msg) {
-      toastEl.textContent = msg;
-      toastEl.classList.add("show");
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2200);
-    }
-
-    function saveCart() {
-      localStorage.setItem("vh_cart", JSON.stringify(cart));
-      renderCartBadge();
-    }
-
-    function renderChips() {
-      chipsEl.innerHTML = CATEGORIES.map(
-        (cat) => `
-          <button
-            class="chip ${cat === activeCategory ? "active" : ""}"
-            data-cat="${cat}"
-            type="button"
-          >${cat}</button>
-        `
-      ).join("");
-
-      chipsEl.querySelectorAll(".chip").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          activeCategory = btn.dataset.cat;
-          renderChips();
-          renderProducts();
-        });
-      });
-    }
-
-    function renderProducts() {
-      const q = searchQuery.trim().toLowerCase();
-      const filtered = PRODUCTS.filter((p) => {
-        const matchesCat = activeCategory === "All" || p.category === activeCategory;
-        const matchesQuery =
-          !q ||
-          p.name.toLowerCase().includes(q) ||
-          p.desc.toLowerCase().includes(q) ||
-          p.category.toLowerCase().includes(q);
-        return matchesCat && matchesQuery;
-      });
-
-      if (!filtered.length) {
-        gridEl.innerHTML = `<p style="grid-column:1/-1; color:var(--muted);">No vegetables match your filter.</p>`;
-        return;
-      }
-
-      gridEl.innerHTML = filtered
-        .map(
-          (p) => `
-            <article class="card">
-              <div>
-                <div class="thumb" aria-hidden="true">${p.emoji}</div>
-                <div class="meta" style="margin-top:0.75rem;">
-                  <span>${p.category}</span>
-                  <span>${p.unit}</span>
+    <!-- ==================== HEADER ==================== -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-green-100 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+            <!-- Brand -->
+            <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-full bg-organic-600 text-white flex items-center justify-center text-xl shadow-sm shrink-0">
+                    🌿
                 </div>
-                <h2>${p.name}</h2>
-                <p style="margin-top:0.25rem;">${p.desc}</p>
-              </div>
-              <div class="card-footer">
-                <div class="price">$${p.price.toFixed(2)} <small>/ ${p.unit}</small></div>
-                <button class="btn btn-primary" data-add="${p.id}" type="button">Add</button>
-              </div>
-            </article>
-          `
-        )
-        .join("");
-
-      gridEl.querySelectorAll("[data-add]").forEach((btn) => {
-        btn.addEventListener("click", () => addToCart(Number(btn.dataset.add)));
-      });
-    }
-
-    function addToCart(id) {
-      cart[id] = (cart[id] || 0) + 1;
-      saveCart();
-      const prod = PRODUCTS.find((p) => p.id === id);
-      showToast(`Added ${prod.name}`);
-    }
-
-    function updateQty(id, delta) {
-      const next = (cart[id] || 0) + delta;
-      if (next <= 0) delete cart[id];
-      else cart[id] = next;
-      saveCart();
-      renderCart();
-    }
-
-    function renderCartBadge() {
-      const totalQty = Object.values(cart).reduce((a, b) => a + b, 0);
-      cartCountEl.textContent = totalQty;
-    }
-
-    function renderCart() {
-      const entries = Object.entries(cart);
-      if (!entries.length) {
-        cartItemsEl.innerHTML = `<p style="color:var(--muted);">Your basket is empty.</p>`;
-        cartSubtotalEl.textContent = "$0.00";
-        return;
-      }
-
-      let subtotal = 0;
-      cartItemsEl.innerHTML = entries
-        .map(([id, qty]) => {
-          const p = PRODUCTS.find((item) => item.id === Number(id));
-          if (!p) return "";
-          subtotal += p.price * qty;
-          return `
-            <div class="cart-item">
-              <div>
-                <div style="font-weight:600;">${p.emoji} ${p.name}</div>
-                <div style="font-size:0.84rem; color:var(--muted);">$${(p.price * qty).toFixed(2)}</div>
-              </div>
-              <div class="qty-controls">
-                <button class="qty-btn" data-dec="${p.id}" type="button">−</button>
-                <span>${qty}</span>
-                <button class="qty-btn" data-inc="${p.id}" type="button">+</button>
-              </div>
+                <div class="leading-tight">
+                    <h1 class="text-base sm:text-lg font-extrabold text-organic-800 tracking-tight">Daily Organic</h1>
+                    <p class="text-[11px] sm:text-xs text-slate-500 font-medium">Fresh Farm-to-Home • 100% शुद्ध</p>
+                </div>
             </div>
-          `;
-        })
-        .join("");
 
-      cartSubtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+            <!-- Edit Address Button -->
+            <button onclick="openCustomerModal(true)" class="flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-organic-700 bg-organic-50 hover:bg-organic-100 border border-organic-200 px-3 py-2 rounded-full transition active:scale-95 shrink-0">
+                <span>📍</span>
+                <span id="headerCustomerName" class="max-w-[90px] sm:max-w-[140px] truncate">पता बदलें</span>
+            </button>
+        </div>
+    </header>
 
-      cartItemsEl.querySelectorAll("[data-dec]").forEach((b) =>
-        b.addEventListener("click", () => updateQty(Number(b.dataset.dec), -1))
-      );
-      cartItemsEl.querySelectorAll("[data-inc]").forEach((b) =>
-        b.addEventListener("click", () => updateQty(Number(b.dataset.inc), 1))
-      );
-    }
+    <!-- ==================== MAIN CONTAINER ==================== -->
+    <main class="max-w-5xl mx-auto px-3 sm:px-4 pt-4 space-y-6">
 
-    function openCart() {
-      renderCart();
-      cartBackdrop.classList.add("open");
-    }
+        <!-- ==================== 4-POSTER AUTO-SCROLLING CAROUSEL ==================== -->
+        <section aria-label="Organic Farming Posters" class="relative rounded-2xl overflow-hidden shadow-md bg-organic-800">
+            <div id="carouselTrack" class="carousel-track flex w-full">
+                
+                <!-- Poster 1 -->
+                <div class="w-full shrink-0 relative h-44 sm:h-60 md:h-64 bg-gradient-to-br from-green-800 via-emerald-700 to-green-600 flex items-center justify-between px-6 sm:px-10 text-white overflow-hidden">
+                    <div class="absolute -right-8 -bottom-10 text-[130px] sm:text-[180px] opacity-20 select-none pointer-events-none">🌾</div>
+                    <div class="relative z-10 max-w-md space-y-1.5 sm:space-y-2">
+                        <span class="inline-block bg-orange-500 text-white text-[11px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full shadow-sm">
+                            100% जैविक खेती
+                        </span>
+                        <h2 class="text-xl sm:text-3xl font-extrabold leading-snug">
+                            सीधे खेत से आपके घर तक
+                        </h2>
+                        <p class="text-xs sm:text-sm text-green-100 font-medium">
+                            बिना केमिकल, बिना पेस्टीसाइड — रोज़ सुबह ताज़ा तोड़ी हुई ऑर्गेनिक सब्ज़ियाँ।
+                        </p>
+                    </div>
+                    <div class="relative z-10 text-5xl sm:text-7xl hidden sm:block drop-shadow-lg">🚜🧺</div>
+                </div>
 
-    function closeCart() {
-      cartBackdrop.classList.remove("open");
-    }
+                <!-- Poster 2 -->
+                <div class="w-full shrink-0 relative h-44 sm:h-60 md:h-64 bg-gradient-to-br from-emerald-800 via-teal-700 to-green-600 flex items-center justify-between px-6 sm:px-10 text-white overflow-hidden">
+                    <div class="absolute -right-6 -bottom-8 text-[130px] sm:text-[180px] opacity-20 select-none pointer-events-none">🥬</div>
+                    <div class="relative z-10 max-w-md space-y-1.5 sm:space-y-2">
+                        <span class="inline-block bg-amber-400 text-slate-900 text-[11px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full shadow-sm">
+                            केमिकल फ्री गारंटी
+                        </span>
+                        <h2 class="text-xl sm:text-3xl font-extrabold leading-snug">
+                            परिवार की सेहत, हमारी ज़िम्मेदारी
+                        </h2>
+                        <p class="text-xs sm:text-sm text-emerald-100 font-medium">
+                            प्राकृतिक खाद और शुद्ध पानी से उगाई गई हरी और पौष्टिक सब्ज़ियाँ।
+                        </p>
+                    </div>
+                    <div class="relative z-10 text-5xl sm:text-7xl hidden sm:block drop-shadow-lg">🥕🥦</div>
+                </div>
 
-    document.getElementById("openCartBtn").addEventListener("click", openCart);
-    document.getElementById("closeCartBtn").addEventListener("click", closeCart);
-    cartBackdrop.addEventListener("click", (e) => {
-      if (e.target === cartBackdrop) closeCart();
-    });
+                <!-- Poster 3 -->
+                <div class="w-full shrink-0 relative h-44 sm:h-60 md:h-64 bg-gradient-to-br from-orange-600 via-amber-600 to-orange-500 flex items-center justify-between px-6 sm:px-10 text-white overflow-hidden">
+                    <div class="absolute -right-6 -bottom-8 text-[130px] sm:text-[180px] opacity-20 select-none pointer-events-none">🛵</div>
+                    <div class="relative z-10 max-w-md space-y-1.5 sm:space-y-2">
+                        <span class="inline-block bg-white text-orange-700 text-[11px] sm:text-xs font-extrabold px-2.5 py-0.5 rounded-full shadow-sm">
+                            धमाका ऑफ़र 🎉
+                        </span>
+                        <h2 class="text-xl sm:text-3xl font-extrabold leading-snug">
+                            2 KG से ऊपर फ्री डिलीवरी!
+                        </h2>
+                        <p class="text-xs sm:text-sm text-orange-100 font-medium">
+                            2 किलो या उससे ज़्यादा के ऑर्डर पर कोई डिलीवरी चार्ज नहीं। (2 KG से कम पर सिर्फ़ ₹30)
+                        </p>
+                    </div>
+                    <div class="relative z-10 text-5xl sm:text-7xl hidden sm:block drop-shadow-lg">🎁🚚</div>
+                </div>
 
-    document.getElementById("shopNowBtn").addEventListener("click", () => {
-      document.getElementById("catalogControls").scrollIntoView({ behavior: "smooth" });
-    });
+                <!-- Poster 4 -->
+                <div class="w-full shrink-0 relative h-44 sm:h-60 md:h-64 bg-gradient-to-br from-lime-800 via-green-700 to-emerald-600 flex items-center justify-between px-6 sm:px-10 text-white overflow-hidden">
+                    <div class="absolute -right-6 -bottom-8 text-[130px] sm:text-[180px] opacity-20 select-none pointer-events-none">📱</div>
+                    <div class="relative z-10 max-w-md space-y-1.5 sm:space-y-2">
+                        <span class="inline-block bg-green-200 text-green-900 text-[11px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full shadow-sm">
+                            आसान WhatsApp ऑर्डर
+                        </span>
+                        <h2 class="text-xl sm:text-3xl font-extrabold leading-snug">
+                            सब्ज़ी चुनें और तुरंत ऑर्डर करें
+                        </h2>
+                        <p class="text-xs sm:text-sm text-lime-100 font-medium">
+                            रोज़ के ताज़ा रेट देखें, कार्ट में जोड़ें और एक क्लिक में WhatsApp पर ऑर्डर भेजें।
+                        </p>
+                    </div>
+                    <div class="relative z-10 text-5xl sm:text-7xl hidden sm:block drop-shadow-lg">💬</div>
+                </div>
 
-    searchEl.addEventListener("input", (e) => {
-      searchQuery = e.target.value;
-      renderProducts();
-    });
+            </div>
 
-    document.getElementById("checkoutBtn").addEventListener("click", () => {
-      if (!Object.keys(cart).length) {
-        showToast("Add items before checking out");
-        return;
-      }
-      checkoutModal.classList.add("open");
-    });
+            <!-- Left / Right Arrows -->
+            <button onclick="prevSlide()" aria-label="Previous Poster" class="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/25 hover:bg-black/45 text-white flex items-center justify-center transition">
+                ‹
+            </button>
+            <button onclick="nextSlide()" aria-label="Next Poster" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/25 hover:bg-black/45 text-white flex items-center justify-center transition">
+                ›
+            </button>
 
-    document.getElementById("cancelCheckoutBtn").addEventListener("click", () => {
-      checkoutModal.classList.remove("open");
-    });
+            <!-- Dot Indicators -->
+            <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-2 z-20" id="carouselDots">
+                <!-- Populated by JS -->
+            </div>
+        </section>
 
-    document.getElementById("checkoutForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const name=document.getElementById("customerName").value;
-      const addr=document.getElementById("customerAddress").value;
-      const slot=document.getElementById("deliverySlot").value;
-      let lines=["Daily Organic Order","Name: "+name,"Address: "+addr,"Delivery: "+slot,""];
-      let total=0;
-      Object.entries(cart).forEach(([id,qty])=>{const pr=PRODUCTS.find(x=>x.id==id); if(pr){lines.push(pr.name+" ("+pr.unit+") x "+qty+" = $"+(pr.price*qty).toFixed(2)); total+=pr.price*qty;}});
-      lines.push("","Total: $"+total.toFixed(2));
-      window.open("https://wa.me/918128146802?text="+encodeURIComponent(lines.join("\n")),"_blank");
-      checkoutModal.classList.remove("open");
-      closeCart();
-      showToast("WhatsApp par order bhej do");
-    });
+        <!-- ==================== FREE DELIVERY BANNER STRIP ==================== -->
+        <div class="bg-white border border-green-200 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 shadow-sm">
+            <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-organic-800">
+                <span class="text-lg">🚚</span>
+                <span><strong>2 KG या अधिक</strong> के ऑर्डर पर <span class="text-organic-600 font-extrabold">FREE डिलीवरी!</span></span>
+            </div>
+            <span class="text-[11px] sm:text-xs bg-orange-50 text-orange-700 border border-orange-200 font-semibold px-2.5 py-1 rounded-full">
+                2 KG से कम: ₹30 डिलीवरी चार्ज
+            </span>
+        </div>
 
-    renderChips();
-    renderProducts();
-    renderCartBadge();
-  </script>
+        <!-- ==================== VEGETABLES CATALOG ==================== -->
+        <section id="catalog">
+            <div class="flex items-center justify-between mb-3 px-1">
+                <div>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-slate-800">आज की ताज़ा सब्ज़ियाँ (18)</h2>
+                    <p class="text-xs text-slate-500">मात्रा चुनें और "कार्ट में जोड़ें" दबाएं</p>
+                </div>
+                <div class="flex flex-col items-end gap-1">
+                    <span id="liveSyncBadge" class="inline-flex items-center gap-1.5 text-[11px] bg-green-100 text-green-800 font-semibold px-2.5 py-1 rounded-full">
+                        <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                        <span>लाइव रेट कनेक्ट हो रहे हैं...</span>
+                    </span>
+                    <span id="lastUpdatedLabel" class="text-[10px] text-slate-500 font-medium">आज का रेट</span>
+                </div>
+            </div>
+
+            <!-- Vegetable Grid -->
+            <div id="vegetableGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4">
+                <!-- Populated dynamically by JS -->
+            </div>
+        </section>
+
+        <!-- ==================== CART & CHECKOUT SECTION ==================== -->
+        <section id="cartSection" class="bg-white rounded-2xl border border-green-200 shadow-md overflow-hidden">
+            <div class="bg-organic-700 text-white px-4 sm:px-5 py-3.5 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl">🛒</span>
+                    <h2 class="text-base sm:text-lg font-extrabold">आपका कार्ट (Order Summary)</h2>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span id="cartItemCountBadge" class="bg-white/20 text-xs font-extrabold px-2.5 py-1 rounded-full">0 आइटम</span>
+                    <button id="clearCartBtn" onclick="clearCart()" class="hidden text-xs bg-red-500/90 hover:bg-red-600 text-white font-bold px-2.5 py-1 rounded-full transition">
+                        खाली करें
+                    </button>
+                </div>
+            </div>
+
+            <div class="p-4 sm:p-5 space-y-4">
+                <!-- Dynamic Delivery Charge Prompt -->
+                <div id="deliveryPromptBox" class="hidden rounded-xl p-3 text-xs sm:text-sm font-semibold flex items-center gap-2"></div>
+
+                <!-- Cart Items List -->
+                <div id="cartItemsList" class="divide-y divide-slate-100">
+                    <!-- Populated dynamically by JS -->
+                </div>
+
+                <!-- Order Totals Summary -->
+                <div class="bg-slate-50 rounded-xl p-3.5 sm:p-4 border border-slate-200 space-y-2 text-sm">
+                    <div class="flex justify-between text-slate-600">
+                        <span>कुल आइटम:</span>
+                        <span id="summaryTotalItems" class="font-bold text-slate-800">0</span>
+                    </div>
+                    <div class="flex justify-between text-slate-600">
+                        <span>कुल वज़न:</span>
+                        <span id="summaryTotalWeight" class="font-bold text-slate-800">0 ग्राम</span>
+                    </div>
+                    <div class="flex justify-between text-slate-600">
+                        <span>सब्ज़ियों का मूल्य:</span>
+                        <span id="summarySubtotal" class="font-bold text-slate-800">₹0</span>
+                    </div>
+                    <div class="flex justify-between text-slate-600">
+                        <span>डिलीवरी चार्ज:</span>
+                        <span id="summaryDelivery" class="font-bold text-slate-800">₹0</span>
+                    </div>
+                    <div class="border-t border-slate-300 pt-2.5 flex justify-between text-base sm:text-lg font-extrabold text-organic-800">
+                        <span>कुल बिल (Grand Total):</span>
+                        <span id="summaryGrandTotal">₹0</span>
+                    </div>
+                </div>
+
+                <!-- Saved Customer Address Preview -->
+                <div class="bg-green-50/70 border border-green-200 rounded-xl p-3 flex items-start justify-between gap-2">
+                    <div class="text-xs sm:text-sm text-slate-700">
+                        <div class="font-bold text-organic-800 mb-0.5">📍 डिलीवरी पता:</div>
+                        <div id="previewCustomerInfo">कृपया अपना नाम, मोबाइल नंबर और पता दर्ज करें।</div>
+                    </div>
+                    <button onclick="openCustomerModal(true)" class="text-xs font-bold text-organic-700 hover:underline shrink-0">बदलें</button>
+                </div>
+
+                <!-- WhatsApp Confirm Order Button -->
+                <button onclick="confirmOrderWhatsApp()" class="w-full bg-[#25D366] hover:bg-[#1ebe5d] active:scale-[0.99] text-white font-extrabold py-3.5 rounded-xl shadow-lg flex items-center justify-center gap-2 text-base transition">
+                    <span>💬</span>
+                    <span>WhatsApp पर ऑर्डर कन्फर्म करें</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== FOOTER WITH ADMIN BUTTON ==================== -->
+        <footer class="pt-6 pb-4 text-center space-y-2 text-xs text-slate-500">
+            <p class="font-medium text-slate-600">🌿 Daily Organic — शुद्ध और ताज़ा, रोज़ सुबह आपके द्वार</p>
+            <div>
+                <button onclick="openAdminModal()" class="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500 hover:text-organic-700 bg-white border border-slate-200 px-3 py-1.5 rounded-full shadow-sm transition">
+                    <span>⚙️</span>
+                    <span>रेट अपडेट करें (Admin)</span>
+                </button>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- ==================== FLOATING STICKY CART BAR ==================== -->
+    <div id="stickyCartBar" class="fixed bottom-3 left-3 right-3 z-40 max-w-2xl mx-auto hidden">
+        <a href="#cartSection" class="flex items-center justify-between bg-organic-700 hover:bg-organic-800 text-white px-4 py-3 rounded-2xl shadow-xl border border-green-500 transition active:scale-[0.99]">
+            <div class="flex items-center gap-3">
+                <div class="bg-white/20 px-2.5 py-1 rounded-lg text-xs font-extrabold" id="stickyCount">0 आइटम</div>
+                <div class="leading-tight">
+                    <div class="text-xs text-green-100" id="stickyWeight">0 ग्राम</div>
+                    <div class="text-sm sm:text-base font-extrabold" id="stickyTotal">₹0</div>
+                </div>
+            </div>
+            <div class="flex items-center gap-1.5 text-xs sm:text-sm font-bold bg-white text-organic-800 px-3 py-1.5 rounded-xl">
+                <span>कार्ट देखें</span>
+                <span>↓</span>
+            </div>
+        </a>
+    </div>
+
+    <!-- ==================== FIRST-TIME CUSTOMER MODAL ==================== -->
+    <div id="customerModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden animate-[fadeIn_0.2s_ease]">
+            <div class="bg-organic-600 text-white px-5 py-4 flex items-center justify-between">
+                <div>
+                    <h3 class="text-lg font-extrabold">आपका स्वागत है! 🌿</h3>
+                    <p class="text-xs text-green-100">सिर्फ़ एक बार अपना पता डालें, अगली बार सेव रहेगा।</p>
+                </div>
+                <button id="closeCustomerModalBtn" onclick="closeCustomerModal()" class="hidden text-green-100 hover:text-white text-2xl leading-none">&times;</button>
+            </div>
+            <form onsubmit="saveCustomerDetails(event)" class="p-5 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">आपका नाम *</label>
+                    <input type="text" id="custName" required placeholder="जैसे: रमेश कुमार" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-organic-600 focus:ring-2 focus:ring-organic-100 outline-none text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">मोबाइल नंबर (10 अंक) *</label>
+                    <input type="tel" id="custPhone" required maxlength="10" inputmode="numeric" placeholder="जैसे: 9876543210" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-organic-600 focus:ring-2 focus:ring-organic-100 outline-none text-sm">
+                    <p id="phoneError" class="hidden text-xs text-red-600 mt-1 font-semibold">कृपया सही 10 अंकों का मोबाइल नंबर डालें।</p>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">घर का पूरा पता *</label>
+                    <textarea id="custAddress" required rows="3" placeholder="मकान नंबर, गली/सोसायटी, लैंडमार्क..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-organic-600 focus:ring-2 focus:ring-organic-100 outline-none text-sm"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-organic-600 hover:bg-organic-700 text-white font-extrabold py-3 rounded-xl shadow transition text-sm">
+                    पता सेव करें और खरीदारी शुरू करें →
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== ADMIN PIN MODAL ==================== -->
+    <div id="adminPinModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl overflow-hidden">
+            <div class="bg-slate-800 text-white px-5 py-4 flex items-center justify-between">
+                <div>
+                    <h3 class="text-base font-extrabold">🔒 एडमिन लॉगिन (Admin Login)</h3>
+                    <p class="text-xs text-slate-300">रेट अपडेट करने के लिए 4-अंकों का PIN डालें</p>
+                </div>
+                <button onclick="closeAdminPinModal()" class="text-slate-300 hover:text-white text-2xl leading-none">&times;</button>
+            </div>
+            <form onsubmit="verifyAdminPin(event)" class="p-5 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">एडमिन PIN (डिफ़ॉल्ट: 1234)</label>
+                    <input type="password" id="adminPinInput" inputmode="numeric" maxlength="6" placeholder="****" required class="w-full px-3.5 py-2.5 text-center text-lg tracking-[0.5em] font-extrabold rounded-xl border border-slate-300 focus:border-organic-600 focus:ring-2 focus:ring-organic-100 outline-none">
+                    <p id="adminPinError" class="hidden text-xs text-red-600 mt-1.5 font-semibold text-center">गलत PIN! कृपया सही PIN डालें।</p>
+                </div>
+                <button type="submit" class="w-full bg-slate-800 hover:bg-slate-900 text-white font-extrabold py-3 rounded-xl shadow transition text-sm">
+                    अनलॉक करें →
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== ADMIN PRICE UPDATE MODAL ==================== -->
+    <div id="adminModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-4">
+        <div class="bg-white w-full max-w-lg max-h-[90vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+            <div class="bg-slate-800 text-white px-5 py-4 flex items-center justify-between shrink-0">
+                <div>
+                    <h3 class="text-base sm:text-lg font-extrabold">⚙️ दैनिक रेट और WhatsApp अपडेट (Admin)</h3>
+                    <p class="text-xs text-slate-300">बदलाव तुरंत सेव हो जाएंगे और कार्ट में दिखेंगे।</p>
+                </div>
+                <button onclick="closeAdminModal()" class="text-slate-300 hover:text-white text-2xl leading-none">&times;</button>
+            </div>
+            
+            <div class="p-4 sm:p-5 overflow-y-auto space-y-4 flex-1">
+                <!-- Owner WhatsApp Number -->
+                <div class="bg-green-50 border border-green-200 rounded-xl p-3">
+                    <label class="block text-xs font-bold text-organic-800 mb-1">दुकानदार का WhatsApp नंबर (91 के साथ)</label>
+                    <input type="tel" id="adminOwnerPhone" placeholder="जैसे: 918128146802" class="w-full px-3 py-2 rounded-lg border border-green-300 focus:border-organic-600 outline-none text-sm font-semibold">
+                    <p class="text-[11px] text-slate-500 mt-1">इसी नंबर पर कस्टमर के सभी ऑर्डर आएंगे।</p>
+                </div>
+
+                <!-- Vegetable Prices List -->
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <h4 class="text-xs font-bold text-slate-700 uppercase">सब्ज़ियों के आज के रेट (₹ प्रति केजी)</h4>
+                        <button onclick="resetDefaultPrices()" class="text-[11px] text-orange-600 font-semibold hover:underline">डिफ़ॉल्ट रेट वापस लाएं</button>
+                    </div>
+                    <div id="adminPriceList" class="space-y-2">
+                        <!-- Injected dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-4 bg-slate-50 border-t border-slate-200 flex gap-2 shrink-0">
+                <button onclick="closeAdminModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-100">रद्द करें</button>
+                <button id="saveAdminBtn" onclick="saveAdminSettings()" class="flex-1 bg-organic-600 hover:bg-organic-700 text-white font-extrabold py-2.5 rounded-xl shadow transition text-sm">सभी बदलाव सेव करें ✓</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toastContainer" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none"></div>
+
+    <!-- ==================== FIREBASE CLOUD SYNC MODULE ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Environment-provided Firebase config & App ID
+        const appId = typeof __app_id !== "undefined" ? __app_id : "default-organic-veggies";
+        const firebaseConfig = typeof __firebase_config !== "undefined" ? JSON.parse(__firebase_config) : null;
+
+        let db = null;
+        let auth = null;
+        let cloudUser = null;
+
+        async function initCloudSync() {
+            const syncBadge = document.getElementById("liveSyncBadge");
+            if (!firebaseConfig) {
+                if (syncBadge) {
+                    syncBadge.className = "inline-flex items-center gap-1.5 text-[11px] bg-amber-100 text-amber-800 font-semibold px-2.5 py-1 rounded-full";
+                    syncBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span><span>लोकल मोड (ऑफ़लाइन)</span>`;
+                }
+                return;
+            }
+
+            try {
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                // Authenticate first before any Firestore operation
+                if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                cloudUser = auth.currentUser;
+
+                if (!cloudUser) return;
+
+                // Public store settings document path (strict rule: /artifacts/{appId}/public/data/{collection}/{doc})
+                const storeDocRef = doc(db, "artifacts", appId, "public", "data", "store_config", "daily_rates");
+
+                // Real-time listener for ALL customers
+                onSnapshot(storeDocRef, async (snapshot) => {
+                    if (snapshot.exists()) {
+                        const data = snapshot.data();
+                        if (window.applyCloudData) {
+                            window.applyCloudData(data);
+                        }
+                        if (syncBadge) {
+                            syncBadge.className = "inline-flex items-center gap-1.5 text-[11px] bg-green-100 text-green-800 font-semibold px-2.5 py-1 rounded-full";
+                            syncBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span><span>लाइव रेट (सिंक है)</span>`;
+                        }
+                    } else {
+                        // Seed default initial prices once if Firestore is empty
+                        try {
+                            await setDoc(storeDocRef, {
+                                ownerPhone: window.getOwnerPhone ? window.getOwnerPhone() : "918128146802",
+                                prices: window.getVegetablePricesMap ? window.getVegetablePricesMap() : {},
+                                updatedAt: new Date().toISOString()
+                            });
+                        } catch (seedErr) {
+                            console.error("Initial seed error:", seedErr);
+                        }
+                    }
+                }, (error) => {
+                    console.error("Firestore listen error:", error);
+                    if (syncBadge) {
+                        syncBadge.className = "inline-flex items-center gap-1.5 text-[11px] bg-red-100 text-red-700 font-semibold px-2.5 py-1 rounded-full";
+                        syncBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-red-500"></span><span>सिंक त्रुटि</span>`;
+                    }
+                });
+
+                // Expose save function to global scope for Admin Panel
+                window.saveToCloud = async (newOwnerPhone, pricesMap) => {
+                    if (!cloudUser) throw new Error("Not authenticated");
+                    await setDoc(storeDocRef, {
+                        ownerPhone: newOwnerPhone,
+                        prices: pricesMap,
+                        updatedAt: new Date().toISOString()
+                    });
+                };
+            } catch (err) {
+                console.error("Cloud init error:", err);
+                if (syncBadge) {
+                    syncBadge.className = "inline-flex items-center gap-1.5 text-[11px] bg-amber-100 text-amber-800 font-semibold px-2.5 py-1 rounded-full";
+                    syncBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span><span>लोकल मोड</span>`;
+                }
+            }
+        }
+
+        initCloudSync();
+    </script>
+
+    <!-- ==================== APPLICATION LOGIC ==================== -->
+    <script>
+        // ---------- DEFAULT DATA (18 Organic Vegetables) ----------
+        const DEFAULT_OWNER_PHONE = "918128146802"; // Replace with actual shop WhatsApp number in Admin panel
+        const ADMIN_PIN = "1234"; // Default Admin PIN
+        const DELIVERY_THRESHOLD_GRAMS = 2000; // 2 KG
+        const DELIVERY_CHARGE_UNDER_2KG = 30;  // ₹30
+
+        const QUANTITY_OPTIONS = [
+            { label: "100 ग्राम (100g)", grams: 100 },
+            { label: "500 ग्राम (500g)", grams: 500 },
+            { label: "1 केजी (1kg)", grams: 1000 },
+            { label: "1.5 केजी (1.5kg)", grams: 1500 },
+            { label: "2 केजी (2kg)", grams: 2000 }
+        ];
+
+        const DEFAULT_VEGETABLES = [
+            { id: 1,  hi: "भिंडी",        en: "Lady Finger",  price: 60,  emoji: "🌿", bg: "from-green-50 to-emerald-100" },
+            { id: 2,  hi: "टमाटर",       en: "Tomato",       price: 40,  emoji: "🍅", bg: "from-red-50 to-orange-100" },
+            { id: 3,  hi: "आलू",         en: "Potato",       price: 30,  emoji: "🥔", bg: "from-amber-50 to-yellow-100" },
+            { id: 4,  hi: "प्याज",        en: "Onion",        price: 35,  emoji: "🧅", bg: "from-purple-50 to-pink-100" },
+            { id: 5,  hi: "गोभी",        en: "Cauliflower",  price: 50,  emoji: "🥦", bg: "from-lime-50 to-green-100" },
+            { id: 6,  hi: "पत्ता गोभी",   en: "Cabbage",      price: 40,  emoji: "🥬", bg: "from-emerald-50 to-green-100" },
+            { id: 7,  hi: "पालक",        en: "Spinach",      price: 40,  emoji: "🥗", bg: "from-green-100 to-teal-100" },
+            { id: 8,  hi: "बैंगन",       en: "Brinjal",      price: 50,  emoji: "🍆", bg: "from-violet-50 to-purple-100" },
+            { id: 9,  hi: "गाजर",        en: "Carrot",       price: 60,  emoji: "🥕", bg: "from-orange-50 to-amber-100" },
+            { id: 10, hi: "खीरा",        en: "Cucumber",     price: 40,  emoji: "🥒", bg: "from-green-50 to-lime-100" },
+            { id: 11, hi: "शिमला मिर्च",  en: "Capsicum",     price: 80,  emoji: "🫑", bg: "from-emerald-50 to-lime-100" },
+            { id: 12, hi: "हरी मिर्च",    en: "Green Chilli", price: 100, emoji: "🌶️", bg: "from-lime-50 to-green-100" },
+            { id: 13, hi: "अदरक",        en: "Ginger",       price: 160, emoji: "🫚", bg: "from-amber-50 to-orange-100" },
+            { id: 14, hi: "नींबू",        en: "Lemon",        price: 120, emoji: "🍋", bg: "from-yellow-50 to-amber-100" },
+            { id: 15, hi: "धनिया",       en: "Coriander",    price: 80,  emoji: "🌱", bg: "from-green-50 to-emerald-100" },
+            { id: 16, hi: "लौकी",        en: "Bottle Gourd", price: 40,  emoji: "🍈", bg: "from-lime-50 to-emerald-100" },
+            { id: 17, hi: "मटर",         en: "Green Peas",   price: 90,  emoji: "🫛", bg: "from-green-50 to-lime-100" },
+            { id: 18, hi: "बींस",        en: "French Beans", price: 80,  emoji: "🫘", bg: "from-emerald-50 to-green-100" }
+        ];
+
+        // ---------- STATE ----------
+        let vegetables = [];
+        let ownerPhone = DEFAULT_OWNER_PHONE;
+        let cart = []; // array of { id, hi, en, pricePerKg, grams, label, itemTotal }
+        let customer = null; // { name, phone, address }
+
+        // Carousel state
+        let currentSlide = 0;
+        const totalSlides = 4;
+        let slideInterval = null;
+
+        // ---------- INITIALIZATION ----------
+        document.addEventListener("DOMContentLoaded", () => {
+            loadStoredData();
+            initCarousel();
+            renderVegetables();
+            renderCart();
+            updateCustomerUI();
+
+            // Show customer modal automatically on first visit
+            if (!customer || !customer.phone || !customer.address) {
+                openCustomerModal(false);
+            }
+        });
+
+        function loadStoredData() {
+            // Start with defaults (Cloud Firestore will immediately overwrite with live rates)
+            vegetables = DEFAULT_VEGETABLES.map(v => ({ ...v }));
+
+            // Load Customer details from localStorage (saved once on device)
+            try {
+                const savedCust = localStorage.getItem("organic_store_customer");
+                if (savedCust) customer = JSON.parse(savedCust);
+            } catch (e) {
+                customer = null;
+            }
+
+            // Load Cart from localStorage
+            try {
+                const savedCart = localStorage.getItem("organic_store_cart");
+                if (savedCart) cart = JSON.parse(savedCart);
+            } catch (e) {
+                cart = [];
+            }
+        }
+
+        // ---------- CLOUD SYNC HOOKS ----------
+        window.getOwnerPhone = () => ownerPhone;
+        window.getVegetablePricesMap = () => {
+            const map = {};
+            vegetables.forEach(v => { map[String(v.id)] = v.price; });
+            return map;
+        };
+        window.applyCloudData = (data) => {
+            if (data.ownerPhone) {
+                ownerPhone = String(data.ownerPhone);
+            }
+            if (data.prices && typeof data.prices === "object") {
+                vegetables.forEach(v => {
+                    const cloudPrice = Number(data.prices[String(v.id)]);
+                    if (cloudPrice > 0) v.price = cloudPrice;
+                });
+            }
+            if (data.updatedAt) {
+                try {
+                    const dt = new Date(data.updatedAt);
+                    const timeStr = dt.toLocaleTimeString("hi-IN", { hour: "2-digit", minute: "2-digit" });
+                    const dateStr = dt.toLocaleDateString("hi-IN", { day: "numeric", month: "short" });
+                    const lbl = document.getElementById("lastUpdatedLabel");
+                    if (lbl) lbl.textContent = `अपडेट: ${dateStr}, ${timeStr}`;
+                } catch (e) {}
+            }
+            renderVegetables();
+            renderCart();
+        };
+        // ---------- ADMIN PANEL (PIN PROTECTED + LIVE CLOUD SAVE) ----------
+        function openAdminModal() {
+            document.getElementById("adminPinInput").value = "";
+            document.getElementById("adminPinError").classList.add("hidden");
+            const pinModal = document.getElementById("adminPinModal");
+            pinModal.classList.remove("hidden");
+            pinModal.classList.add("flex");
+            setTimeout(() => document.getElementById("adminPinInput").focus(), 100);
+        }
+
+        function closeAdminPinModal() {
+            const pinModal = document.getElementById("adminPinModal");
+            pinModal.classList.add("hidden");
+            pinModal.classList.remove("flex");
+        }
+
+        function verifyAdminPin(e) {
+            e.preventDefault();
+            const entered = document.getElementById("adminPinInput").value.trim();
+            if (entered === ADMIN_PIN) {
+                closeAdminPinModal();
+                showAdminEditor();
+            } else {
+                document.getElementById("adminPinError").classList.remove("hidden");
+            }
+        }
+
+        function showAdminEditor() {
+            document.getElementById("adminOwnerPhone").value = ownerPhone;
+            const list = document.getElementById("adminPriceList");
+            list.innerHTML = "";
+
+            vegetables.forEach(veg => {
+                const row = document.createElement("div");
+                row.className = "flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 px-3 py-2 rounded-lg";
+                row.innerHTML = `
+                    <div class="flex items-center gap-2 text-sm font-semibold text-slate-800">
+                        <span>${veg.emoji}</span>
+                        <span>${veg.hi} <span class="text-xs text-slate-400 font-normal">(${veg.en})</span></span>
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <span class="text-xs font-bold text-slate-500">₹</span>
+                        <input type="number" min="1" id="admin-price-${veg.id}" value="${veg.price}" class="w-20 px-2 py-1 text-right text-sm font-bold border border-slate-300 rounded-md focus:border-organic-600 outline-none">
+                        <span class="text-[11px] text-slate-500">/kg</span>
+                    </div>
+                `;
+                list.appendChild(row);
+            });
+
+            const modal = document.getElementById("adminModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeAdminModal() {
+            const modal = document.getElementById("adminModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        async function saveAdminSettings() {
+            const saveBtn = document.getElementById("saveAdminBtn");
+            const originalText = saveBtn.textContent;
+            saveBtn.disabled = true;
+            saveBtn.textContent = "क्लाउड पर सेव हो रहा है...";
+
+            const newPhone = document.getElementById("adminOwnerPhone").value.trim().replace(/\D/g, "");
+            if (newPhone.length >= 10) {
+                ownerPhone = newPhone;
+            }
+
+            const pricesMap = {};
+            vegetables.forEach(veg => {
+                const input = document.getElementById(`admin-price-${veg.id}`);
+                if (input) {
+                    const val = Number(input.value);
+                    if (val > 0) veg.price = val;
+                }
+                pricesMap[String(veg.id)] = veg.price;
+            });
+
+            try {
+                if (window.saveToCloud) {
+                    await window.saveToCloud(ownerPhone, pricesMap);
+                    showToast("✅ लाइव रेट और WhatsApp नंबर क्लाउड पर सेव हो गए!");
+                } else {
+                    showToast("✅ रेट अपडेट हो गए! (ऑफ़लाइन मोड)");
+                }
+            } catch (err) {
+                console.error("Save error:", err);
+                showToast("⚠️ क्लाउड पर सेव करने में समस्या आई।", true);
+            } finally {
+                saveBtn.disabled = false;
+                saveBtn.textContent = originalText;
+                renderVegetables();
+                renderCart();
+                closeAdminModal();
+            }
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateCarouselUI();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateCarouselUI();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateCarouselUI();
+            clearInterval(slideInterval);
+            startAutoSlide();
+        }
+
+        function startAutoSlide() {
+            clearInterval(slideInterval);
+            slideInterval = setInterval(nextSlide, 4000);
+        }
+
+        function initCarousel() {
+            const dotsContainer = document.getElementById("carouselDots");
+            if (!dotsContainer) return;
+            dotsContainer.innerHTML = "";
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement("button");
+                dot.setAttribute("aria-label", `Poster ${i + 1}`);
+                dot.onclick = () => goToSlide(i);
+                dot.className = "w-2.5 h-2.5 rounded-full transition-all duration-300 bg-white/50";
+                dotsContainer.appendChild(dot);
+            }
+            updateCarouselUI();
+            startAutoSlide();
+        }
+
+        function updateCarouselUI() {
+            const track = document.getElementById("carouselTrack");
+            if (track) {
+                track.style.transform = `translateX(-${currentSlide * 100}%)`;
+            }
+            const dots = document.querySelectorAll("#carouselDots button");
+            dots.forEach((dot, idx) => {
+                if (idx === currentSlide) {
+                    dot.className = "w-6 h-2.5 rounded-full transition-all duration-300 bg-white shadow";
+                } else {
+                    dot.className = "w-2.5 h-2.5 rounded-full transition-all duration-300 bg-white/50";
+                }
+            });
+        }
+
+        // ---------- HELPERS ----------
+        function formatWeight(grams) {
+            if (grams >= 1000) {
+                const kg = grams / 1000;
+                return Number.isInteger(kg) ? `${kg} केजी` : `${kg.toFixed(1)} केजी`;
+            }
+            return `${grams} ग्राम`;
+        }
+
+        function showToast(message, isError = false) {
+            const container = document.getElementById("toastContainer");
+            if (!container) return;
+            const toast = document.createElement("div");
+            toast.className = `toast-animate px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold shadow-lg whitespace-nowrap ${
+                isError ? "bg-red-600 text-white" : "bg-slate-800 text-white"
+            }`;
+            toast.textContent = message;
+            container.innerHTML = "";
+            container.appendChild(toast);
+            setTimeout(() => {
+                if (toast.parentNode) toast.parentNode.removeChild(toast);
+            }, 2200);
+        }
+
+        // ---------- VEGETABLE CATALOG ----------
+        function calculatePrice(pricePerKg, grams) {
+            return Math.round((pricePerKg * grams) / 1000);
+        }
+
+        function renderVegetables() {
+            const grid = document.getElementById("vegetableGrid");
+            if (!grid) return;
+            grid.innerHTML = "";
+
+            vegetables.forEach(veg => {
+                const defaultGrams = 500;
+                const defaultPrice = calculatePrice(veg.price, defaultGrams);
+
+                const card = document.createElement("div");
+                card.className = "bg-white rounded-2xl border border-green-100 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col";
+
+                card.innerHTML = `
+                    <!-- Visual Top -->
+                    <div class="relative h-24 sm:h-28 bg-gradient-to-br ${veg.bg} flex items-center justify-center">
+                        <span class="text-5xl sm:text-6xl drop-shadow-sm select-none">${veg.emoji}</span>
+                        <span class="absolute top-2 right-2 bg-white/90 text-organic-800 text-[10px] sm:text-xs font-extrabold px-2 py-0.5 rounded-full shadow-sm">
+                            ₹${veg.price}/kg
+                        </span>
+                    </div>
+
+                    <!-- Card Body -->
+                    <div class="p-3 flex flex-col flex-1 justify-between gap-2.5">
+                        <div>
+                            <h3 class="text-sm sm:text-base font-extrabold text-slate-800 leading-tight">${veg.hi}</h3>
+                            <p class="text-[11px] text-slate-500 font-medium">${veg.en}</p>
+                        </div>
+
+                        <div class="space-y-2">
+                            <!-- Quantity Selector -->
+                            <select id="qty-${veg.id}" onchange="updateCardLivePrice(${veg.id})" class="w-full text-xs font-semibold bg-slate-50 border border-slate-200 focus:border-organic-600 rounded-lg px-2 py-1.5 outline-none text-slate-700">
+                                ${QUANTITY_OPTIONS.map(opt => `
+                                    <option value="${opt.grams}" ${opt.grams === defaultGrams ? "selected" : ""}>
+                                        ${opt.label}
+                                    </option>
+                                `).join("")}
+                            </select>
+
+                            <!-- Live Calculated Price & Add Button -->
+                            <div class="flex items-center justify-between gap-1.5">
+                                <span id="livePrice-${veg.id}" class="text-sm font-extrabold text-organic-700">
+                                    ₹${defaultPrice}
+                                </span>
+                                <button onclick="addToCart(${veg.id})" class="flex-1 bg-organic-600 hover:bg-organic-700 active:scale-95 text-white text-[11px] sm:text-xs font-bold py-2 px-2 rounded-lg transition shadow-sm">
+                                    + कार्ट में जोड़ें
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function updateCardLivePrice(vegId) {
+            const veg = vegetables.find(v => v.id === vegId);
+            const select = document.getElementById(`qty-${vegId}`);
+            const priceSpan = document.getElementById(`livePrice-${vegId}`);
+            if (!veg || !select || !priceSpan) return;
+            const grams = Number(select.value);
+            priceSpan.textContent = `₹${calculatePrice(veg.price, grams)}`;
+        }
+
+        // ---------- CART LOGIC ----------
+        function addToCart(vegId) {
+            const veg = vegetables.find(v => v.id === vegId);
+            const select = document.getElementById(`qty-${vegId}`);
+            if (!veg || !select) return;
+
+            const grams = Number(select.value);
+            const optObj = QUANTITY_OPTIONS.find(o => o.grams === grams);
+            const itemPrice = calculatePrice(veg.price, grams);
+
+            // Push as item entry (or merge same veg + same weight)
+            const existing = cart.find(item => item.id === veg.id && item.grams === grams);
+            if (existing) {
+                existing.qtyCount = (existing.qtyCount || 1) + 1;
+            } else {
+                cart.push({
+                    id: veg.id,
+                    hi: veg.hi,
+                    en: veg.en,
+                    grams: grams,
+                    label: optObj ? optObj.label : `${grams}g`,
+                    qtyCount: 1
+                });
+            }
+
+            saveCart();
+            renderCart();
+            showToast(`✅ ${veg.hi} (${optObj ? optObj.label.split(' ')[0] + ' ' + optObj.label.split(' ')[1] : grams + 'g'}) जोड़ा गया!`);
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            saveCart();
+            renderCart();
+        }
+
+        function changeCartItemCount(index, delta) {
+            const item = cart[index];
+            if (!item) return;
+            item.qtyCount = (item.qtyCount || 1) + delta;
+            if (item.qtyCount <= 0) {
+                cart.splice(index, 1);
+            }
+            saveCart();
+            renderCart();
+        }
+
+        function clearCart() {
+            cart = [];
+            saveCart();
+            renderCart();
+            showToast("कार्ट खाली कर दिया गया।");
+        }
+
+        function saveCart() {
+            try {
+                localStorage.setItem("organic_store_cart", JSON.stringify(cart));
+            } catch (e) {}
+        }
+
+        function getCartTotals() {
+            let totalItems = 0;
+            let totalGrams = 0;
+            let subtotal = 0;
+
+            cart.forEach(item => {
+                const veg = vegetables.find(v => v.id === item.id);
+                const pricePerKg = veg ? veg.price : 0;
+                const count = item.qtyCount || 1;
+                const itemTotalGrams = item.grams * count;
+                const itemTotalPrice = calculatePrice(pricePerKg, itemTotalGrams);
+
+                totalItems += count;
+                totalGrams += itemTotalGrams;
+                subtotal += itemTotalPrice;
+            });
+
+            let deliveryCharge = 0;
+            if (totalGrams > 0 && totalGrams < DELIVERY_THRESHOLD_GRAMS) {
+                deliveryCharge = DELIVERY_CHARGE_UNDER_2KG;
+            }
+
+            const grandTotal = subtotal + deliveryCharge;
+            return { totalItems, totalGrams, subtotal, deliveryCharge, grandTotal };
+        }
+
+        function renderCart() {
+            const listEl = document.getElementById("cartItemsList");
+            const promptBox = document.getElementById("deliveryPromptBox");
+            const clearBtn = document.getElementById("clearCartBtn");
+            const stickyBar = document.getElementById("stickyCartBar");
+
+            const { totalItems, totalGrams, subtotal, deliveryCharge, grandTotal } = getCartTotals();
+
+            // Update Badges & Summary
+            document.getElementById("cartItemCountBadge").textContent = `${totalItems} आइटम`;
+            document.getElementById("summaryTotalItems").textContent = totalItems;
+            document.getElementById("summaryTotalWeight").textContent = totalGrams > 0 ? formatWeight(totalGrams) : "0 ग्राम";
+            document.getElementById("summarySubtotal").textContent = `₹${subtotal}`;
+            
+            const deliveryEl = document.getElementById("summaryDelivery");
+            if (totalGrams === 0) {
+                deliveryEl.innerHTML = `₹0`;
+                deliveryEl.className = "font-bold text-slate-800";
+            } else if (deliveryCharge === 0) {
+                deliveryEl.innerHTML = `<span class="text-organic-600 font-extrabold">₹0 (फ्री डिलीवरी! 🎉)</span>`;
+            } else {
+                deliveryEl.innerHTML = `<span class="text-orange-600 font-extrabold">₹${deliveryCharge}</span>`;
+            }
+
+            document.getElementById("summaryGrandTotal").textContent = `₹${grandTotal}`;
+
+            // Empty State
+            if (cart.length === 0) {
+                listEl.innerHTML = `
+                    <div class="py-8 text-center text-slate-400 space-y-2">
+                        <div class="text-4xl">🧺</div>
+                        <p class="text-sm font-medium">आपका कार्ट अभी खाली है।</p>
+                        <p class="text-xs">ऊपर से अपनी पसंदीदा सब्ज़ियाँ जोड़ें।</p>
+                    </div>
+                `;
+                promptBox.classList.add("hidden");
+                clearBtn.classList.add("hidden");
+                stickyBar.classList.add("hidden");
+                return;
+            }
+
+            // Show clear button & sticky bar
+            clearBtn.classList.remove("hidden");
+            stickyBar.classList.remove("hidden");
+            document.getElementById("stickyCount").textContent = `${totalItems} आइटम`;
+            document.getElementById("stickyWeight").textContent = formatWeight(totalGrams);
+            document.getElementById("stickyTotal").textContent = `₹${grandTotal}`;
+
+            // Delivery Prompt
+            promptBox.classList.remove("hidden");
+            if (totalGrams < DELIVERY_THRESHOLD_GRAMS) {
+                const remaining = DELIVERY_THRESHOLD_GRAMS - totalGrams;
+                promptBox.className = "rounded-xl p-3 text-xs sm:text-sm font-semibold flex items-center gap-2 bg-orange-50 border border-orange-200 text-orange-800";
+                promptBox.innerHTML = `<span>🛵</span><span>फ्री डिलीवरी के लिए <strong>${formatWeight(remaining)}</strong> और जोड़ें! (अभी ₹30 डिलीवरी चार्ज लगेगा)</span>`;
+            } else {
+                promptBox.className = "rounded-xl p-3 text-xs sm:text-sm font-semibold flex items-center gap-2 bg-green-50 border border-green-200 text-organic-800";
+                promptBox.innerHTML = `<span>🎉</span><span>बधाई हो! आपका ऑर्डर 2 KG या ज़्यादा है — <strong>डिलीवरी बिल्कुल FREE है!</strong></span>`;
+            }
+
+            // Render Items
+            listEl.innerHTML = "";
+            cart.forEach((item, index) => {
+                const veg = vegetables.find(v => v.id === item.id);
+                const pricePerKg = veg ? veg.price : 0;
+                const count = item.qtyCount || 1;
+                const itemTotalGrams = item.grams * count;
+                const itemTotalPrice = calculatePrice(pricePerKg, itemTotalGrams);
+
+                const row = document.createElement("div");
+                row.className = "py-3 flex items-center justify-between gap-2";
+                row.innerHTML = `
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="text-2xl shrink-0">${veg ? veg.emoji : "🥬"}</span>
+                        <div class="min-w-0">
+                            <p class="text-sm font-bold text-slate-800 truncate">${item.hi} <span class="text-xs font-normal text-slate-500">(${item.en})</span></p>
+                            <p class="text-xs text-slate-500">${item.label} × ${count} = <span class="font-semibold text-slate-700">${formatWeight(itemTotalGrams)}</span></p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <div class="flex items-center border border-slate-200 rounded-lg overflow-hidden bg-slate-50">
+                            <button onclick="changeCartItemCount(${index}, -1)" class="px-2 py-1 text-xs font-bold text-slate-600 hover:bg-slate-200">−</button>
+                            <span class="px-2 py-1 text-xs font-bold text-slate-800">${count}</span>
+                            <button onclick="changeCartItemCount(${index}, 1)" class="px-2 py-1 text-xs font-bold text-slate-600 hover:bg-slate-200">+</button>
+                        </div>
+                        <span class="text-sm font-extrabold text-organic-700 w-14 text-right">₹${itemTotalPrice}</span>
+                        <button onclick="removeFromCart(${index})" title="हटाएं" class="text-red-400 hover:text-red-600 font-bold text-lg leading-none px-1">×</button>
+                    </div>
+                `;
+                listEl.appendChild(row);
+            });
+        }
+
+        // ---------- CUSTOMER DETAILS MODAL ----------
+        function openCustomerModal(allowClose = true) {
+            const modal = document.getElementById("customerModal");
+            const closeBtn = document.getElementById("closeCustomerModalBtn");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+
+            if (allowClose && customer && customer.phone) {
+                closeBtn.classList.remove("hidden");
+            } else {
+                closeBtn.classList.add("hidden");
+            }
+
+            if (customer) {
+                document.getElementById("custName").value = customer.name || "";
+                document.getElementById("custPhone").value = customer.phone || "";
+                document.getElementById("custAddress").value = customer.address || "";
+            }
+        }
+
+        function closeCustomerModal() {
+            const modal = document.getElementById("customerModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function saveCustomerDetails(e) {
+            e.preventDefault();
+            const name = document.getElementById("custName").value.trim();
+            const phone = document.getElementById("custPhone").value.trim();
+            const address = document.getElementById("custAddress").value.trim();
+            const phoneErr = document.getElementById("phoneError");
+
+            if (!/^[0-9]{10}$/.test(phone)) {
+                phoneErr.classList.remove("hidden");
+                return;
+            }
+            phoneErr.classList.add("hidden");
+
+            customer = { name, phone, address };
+            try {
+                localStorage.setItem("organic_store_customer", JSON.stringify(customer));
+            } catch (err) {}
+
+            updateCustomerUI();
+            closeCustomerModal();
+            showToast("✅ आपका पता सेव हो गया है!");
+        }
+
+        function updateCustomerUI() {
+            const headerName = document.getElementById("headerCustomerName");
+            const previewInfo = document.getElementById("previewCustomerInfo");
+
+            if (customer && customer.name) {
+                headerName.textContent = customer.name;
+                previewInfo.innerHTML = `<strong>${customer.name}</strong> • 📞 ${customer.phone}<br><span class="text-slate-500">${customer.address}</span>`;
+            } else {
+                headerName.textContent = "पता डालें";
+                previewInfo.textContent = "कृपया अपना नाम, मोबाइल नंबर और पता दर्ज करें।";
+            }
+        }
+
+        // ---------- WHATSAPP ORDER CONFIRMATION ----------
+        function confirmOrderWhatsApp() {
+            if (cart.length === 0) {
+                showToast("कृपया पहले कार्ट में कोई सब्ज़ी जोड़ें!", true);
+                return;
+            }
+            if (!customer || !customer.name || !customer.phone || !customer.address) {
+                openCustomerModal(false);
+                showToast("ऑर्डर से पहले कृपया अपना पता भरें।", true);
+                return;
+            }
+
+            const { totalItems, totalGrams, subtotal, deliveryCharge, grandTotal } = getCartTotals();
+
+            let message = `*🌿 नया ऑर्गेनिक सब्ज़ी ऑर्डर*\n`;
+            message += `------------------------\n`;
+            message += `*👤 नाम:* ${customer.name}\n`;
+            message += `*📞 मोबाइल:* ${customer.phone}\n`;
+            message += `*📍 पता:* ${customer.address}\n`;
+            message += `------------------------\n`;
+            message += `*🛒 ऑर्डर की गई सब्ज़ियाँ:*\n`;
+
+            cart.forEach((item, idx) => {
+                const veg = vegetables.find(v => v.id === item.id);
+                const pricePerKg = veg ? veg.price : 0;
+                const count = item.qtyCount || 1;
+                const itemTotalGrams = item.grams * count;
+                const itemTotalPrice = calculatePrice(pricePerKg, itemTotalGrams);
+                message += `${idx + 1}. ${item.hi} (${item.en}) - ${formatWeight(itemTotalGrams)} = ₹${itemTotalPrice}\n`;
+            });
+
+            message += `------------------------\n`;
+            message += `*कुल आइटम:* ${totalItems}\n`;
+            message += `*कुल वज़न:* ${formatWeight(totalGrams)}\n`;
+            message += `*सब्ज़ियों का मूल्य:* ₹${subtotal}\n`;
+            message += `*डिलीवरी चार्ज:* ${deliveryCharge === 0 ? "फ्री (FREE 🎉)" : "₹" + deliveryCharge}\n`;
+            message += `*💰 कुल बिल (Grand Total): ₹${grandTotal}*\n`;
+            message += `------------------------\n`;
+            message += `कृपया ऑर्डर कन्फर्म करें। धन्यवाद! 🙏`;
+
+            const cleanOwnerPhone = ownerPhone.replace(/\D/g, "");
+            const url = `https://wa.me/${cleanOwnerPhone}?text=${encodeURIComponent(message)}`;
+            window.open(url, "_blank");
+        }
+
+        // ---------- ADMIN PANEL (UPDATE DAILY PRICES & OWNER PHONE) ----------
+        function openAdminModal() {
+            document.getElementById("adminOwnerPhone").value = ownerPhone;
+            const list = document.getElementById("adminPriceList");
+            list.innerHTML = "";
+
+            vegetables.forEach(veg => {
+                const row = document.createElement("div");
+                row.className = "flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 px-3 py-2 rounded-lg";
+                row.innerHTML = `
+                    <div class="flex items-center gap-2 text-sm font-semibold text-slate-800">
+                        <span>${veg.emoji}</span>
+                        <span>${veg.hi} <span class="text-xs text-slate-400 font-normal">(${veg.en})</span></span>
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <span class="text-xs font-bold text-slate-500">₹</span>
+                        <input type="number" min="1" id="admin-price-${veg.id}" value="${veg.price}" class="w-20 px-2 py-1 text-right text-sm font-bold border border-slate-300 rounded-md focus:border-organic-600 outline-none">
+                        <span class="text-[11px] text-slate-500">/kg</span>
+                    </div>
+                `;
+                list.appendChild(row);
+            });
+
+            const modal = document.getElementById("adminModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeAdminModal() {
+            const modal = document.getElementById("adminModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function saveAdminSettings() {
+            const newPhone = document.getElementById("adminOwnerPhone").value.trim().replace(/\D/g, "");
+            if (newPhone.length >= 10) {
+                ownerPhone = newPhone;
+                localStorage.setItem("organic_store_owner_phone", ownerPhone);
+            }
+
+            vegetables.forEach(veg => {
+                const input = document.getElementById(`admin-price-${veg.id}`);
+                if (input) {
+                    const val = Number(input.value);
+                    if (val > 0) veg.price = val;
+                }
+            });
+
+            try {
+                localStorage.setItem("organic_store_veggies", JSON.stringify(vegetables.map(v => ({ id: v.id, price: v.price }))));
+            } catch (e) {}
+
+            renderVegetables();
+            renderCart();
+            closeAdminModal();
+            showToast("✅ सभी रेट और WhatsApp नंबर अपडेट हो गए!");
+        }
+
+        function resetDefaultPrices() {
+            DEFAULT_VEGETABLES.forEach(def => {
+                const input = document.getElementById(`admin-price-${def.id}`);
+                if (input) input.value = def.price;
+            });
+            showToast("डिफ़ॉल्ट रेट लोड हो गए। सेव बटन दबाएं।");
+        }
+    </script>
 </body>
 </html>
