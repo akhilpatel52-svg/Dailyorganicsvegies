@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Organic — Organic Vegetables Store</title>
+  <style>
+    :root {
+      --bg: #f6f8f4;
+      --surface: #ffffff;
+      --surface-alt: #eef3ea;
+      --text: #1b281e;
+      --muted: #526456;
+      --primary: #2d6a4f;
+      --primary-hover: #1f4e39;
+      --accent: #74c69d;
+      --border: #dce5d8;
+      --danger: #b5342b;
+      --shadow: 0 8px 24px rgba(27, 40, 30, 0.08);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 0.6rem 1rem;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-alt);
+    }
+
+    .cart-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-left: 0.35rem;
+    }
+
+    .hero {
+      max-width: 1180px;
+      margin: 1.5rem auto;
+      padding: 0 1.25rem;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 60%, #40916c 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 1.5rem;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card h1 {
+      font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-card p {
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 48ch;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-highlights {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .highlight {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    .controls {
+      max-width: 1180px;
+      margin: 1.5rem auto 1rem;
+      padding: 0 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .search-input {
+      min-width: 240px;
+      padding: 0.55rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    .grid {
+      max-width: 1180px;
+      margin: 0 auto 3rem;
+      padding: 0 1.25rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+      box-shadow: 0 2px 10px rgba(27, 40, 30, 0.04);
+    }
+
+    .thumb {
+      height: 118px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.1rem;
+    }
+
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+    }
+
+    .card h2 {
+      font-size: 1.08rem;
+      margin-top: 0.2rem;
+    }
+
+    .card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-top: 0.4rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .price {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .price small {
+      font-weight: 400;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    /* Drawer & Modal */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 25, 18, 0.45);
+      display: none;
+      justify-content: flex-end;
+      z-index: 40;
+    }
+
+    .backdrop.open {
+      display: flex;
+    }
+
+    .drawer {
+      width: min(420px, 100vw);
+      background: var(--surface);
+      height: 100%;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      box-shadow: -8px 0 30px rgba(0, 0, 0, 0.16);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .cart-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 25, 18, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: min(460px, 100%);
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .field label {
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .field input {
+      padding: 0.6rem 0.75rem;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      font-size: 0.94rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(120%);
+      background: var(--text);
+      color: #fff;
+      padding: 0.65rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      transition: transform 0.25s ease;
+      z-index: 60;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 780px) {
+      .hero-card {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="#">🌿 Daily Organic</a>
+      <div class="nav-actions">
+        <button class="btn btn-outline" id="openCartBtn" type="button">
+          Basket <span class="cart-badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-card">
+      <div>
+        <h1>Certified organic produce, harvested at peak flavor.</h1>
+        <p>
+          Direct-from-farm leafy greens, roots, herbs, and heirloom vegetables packed
+          without synthetic pesticides.
+        </p>
+        <button class="btn btn-outline" id="shopNowBtn" type="button">Browse Harvest</button>
+      </div>
+      <div class="hero-highlights">
+        <div class="highlight"><strong>100% Organic</strong><br />Soil-first cultivation</div>
+        <div class="highlight"><strong>Same-Day Pack</strong><br />Chilled local dispatch</div>
+        <div class="highlight"><strong>Seasonal Picks</strong><br />Rotated weekly</div>
+        <div class="highlight"><strong>Zero Plastic</strong><br />Compostable wraps</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="controls" id="catalogControls">
+    <div class="categories" id="categoryChips"></div>
+    <input
+      class="search-input"
+      id="searchInput"
+      type="search"
+      placeholder="Search vegetables..."
+      aria-label="Search vegetables"
+    />
+  </section>
+
+  <main class="grid" id="productGrid"></main>
+
+  <!-- Cart Drawer -->
+  <div class="backdrop" id="cartBackdrop" aria-hidden="true">
+    <aside class="drawer" role="dialog" aria-label="Shopping basket">
+      <div class="drawer-header">
+        <h2>Your Basket</h2>
+        <button class="btn btn-outline" id="closeCartBtn" type="button">Close</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div style="border-top: 1px solid var(--border); padding-top: 0.85rem;">
+        <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:0.75rem;">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">$0.00</span>
+        </div>
+        <button class="btn btn-primary" id="checkoutBtn" style="width:100%;" type="button">
+          Proceed to Checkout
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal-backdrop" id="checkoutModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-label="Checkout">
+      <h2 style="margin-bottom:0.4rem;">Delivery Details</h2>
+      <p style="color:var(--muted); font-size:0.9rem; margin-bottom:1rem;">
+        Demo checkout — no real payment is processed.
+      </p>
+      <form id="checkoutForm">
+        <div class="field">
+          <label for="customerName">Full name</label>
+          <input id="customerName" required placeholder="Alex Rivera" />
+        </div>
+        <div class="field">
+          <label for="customerAddress">Delivery address</label>
+          <input id="customerAddress" required placeholder="142 Meadow Lane" />
+        </div>
+        <div class="field">
+          <label for="deliverySlot">Preferred window</label>
+          <input id="deliverySlot" value="Tomorrow, 7:00 AM – 10:00 AM" required />
+        </div>
+        <div style="display:flex; gap:0.6rem; justify-content:flex-end; margin-top:1rem;">
+          <button class="btn btn-outline" id="cancelCheckoutBtn" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Place Order</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const PRODUCTS = [
+      { id: 1, name: "Baby Spinach", category: "Leafy Greens", price: 3.49, unit: "250g", emoji: "🥬", desc: "Tender triple-washed leaves for salads and sautés." },
+      { id: 2, name: "Rainbow Carrots", category: "Roots", price: 2.99, unit: "500g", emoji: "🥕", desc: "Crisp purple, yellow, and orange heirloom roots." },
+      { id: 3, name: "Heirloom Tomatoes", category: "Fruiting", price: 4.89, unit: "500g", emoji: "🍅", desc: "Sun-ripened vine tomatoes with rich acidity." },
+      { id: 4, name: "Broccoli Crowns", category: "Brassicas", price: 3.29, unit: "400g", emoji: "🥦", desc: "Tight florets and sweet, peelable stems." },
+      { id: 5, name: "Sweet Basil Bunch", category: "Herbs", price: 2.29, unit: "bunch", emoji: "🌿", desc: "Aromatic Genovese basil cut fresh for pesto." },
+      { id: 6, name: "Red Bell Peppers", category: "Fruiting", price: 4.25, unit: "3 pack", emoji: "🫑", desc: "Crunchy, naturally sweet peppers for roasting." },
+      { id: 7, name: "Yukon Gold Potatoes", category: "Roots", price: 3.99, unit: "1 kg", emoji: "🥔", desc: "Creamy, buttery all-purpose tubers." },
+      { id: 8, name: "Tuscan Kale", category: "Leafy Greens", price: 3.15, unit: "bunch", emoji: "🥗", desc: "Dark dimpled leaves ideal for soups and chips." }
+    ];
+
+    const CATEGORIES = ["All", ...new Set(PRODUCTS.map((p) => p.category))];
+
+    let activeCategory = "All";
+    let searchQuery = "";
+    let cart = JSON.parse(localStorage.getItem("vh_cart") || "{}");
+
+    const gridEl = document.getElementById("productGrid");
+    const chipsEl = document.getElementById("categoryChips");
+    const searchEl = document.getElementById("searchInput");
+    const cartCountEl = document.getElementById("cartCount");
+    const cartItemsEl = document.getElementById("cartItems");
+    const cartSubtotalEl = document.getElementById("cartSubtotal");
+    const cartBackdrop = document.getElementById("cartBackdrop");
+    const checkoutModal = document.getElementById("checkoutModal");
+    const toastEl = document.getElementById("toast");
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
+
+    function saveCart() {
+      localStorage.setItem("vh_cart", JSON.stringify(cart));
+      renderCartBadge();
+    }
+
+    function renderChips() {
+      chipsEl.innerHTML = CATEGORIES.map(
+        (cat) => `
+          <button
+            class="chip ${cat === activeCategory ? "active" : ""}"
+            data-cat="${cat}"
+            type="button"
+          >${cat}</button>
+        `
+      ).join("");
+
+      chipsEl.querySelectorAll(".chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.cat;
+          renderChips();
+          renderProducts();
+        });
+      });
+    }
+
+    function renderProducts() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = PRODUCTS.filter((p) => {
+        const matchesCat = activeCategory === "All" || p.category === activeCategory;
+        const matchesQuery =
+          !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.desc.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q);
+        return matchesCat && matchesQuery;
+      });
+
+      if (!filtered.length) {
+        gridEl.innerHTML = `<p style="grid-column:1/-1; color:var(--muted);">No vegetables match your filter.</p>`;
+        return;
+      }
+
+      gridEl.innerHTML = filtered
+        .map(
+          (p) => `
+            <article class="card">
+              <div>
+                <div class="thumb" aria-hidden="true">${p.emoji}</div>
+                <div class="meta" style="margin-top:0.75rem;">
+                  <span>${p.category}</span>
+                  <span>${p.unit}</span>
+                </div>
+                <h2>${p.name}</h2>
+                <p style="margin-top:0.25rem;">${p.desc}</p>
+              </div>
+              <div class="card-footer">
+                <div class="price">$${p.price.toFixed(2)} <small>/ ${p.unit}</small></div>
+                <button class="btn btn-primary" data-add="${p.id}" type="button">Add</button>
+              </div>
+            </article>
+          `
+        )
+        .join("");
+
+      gridEl.querySelectorAll("[data-add]").forEach((btn) => {
+        btn.addEventListener("click", () => addToCart(Number(btn.dataset.add)));
+      });
+    }
+
+    function addToCart(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      saveCart();
+      const prod = PRODUCTS.find((p) => p.id === id);
+      showToast(`Added ${prod.name}`);
+    }
+
+    function updateQty(id, delta) {
+      const next = (cart[id] || 0) + delta;
+      if (next <= 0) delete cart[id];
+      else cart[id] = next;
+      saveCart();
+      renderCart();
+    }
+
+    function renderCartBadge() {
+      const totalQty = Object.values(cart).reduce((a, b) => a + b, 0);
+      cartCountEl.textContent = totalQty;
+    }
+
+    function renderCart() {
+      const entries = Object.entries(cart);
+      if (!entries.length) {
+        cartItemsEl.innerHTML = `<p style="color:var(--muted);">Your basket is empty.</p>`;
+        cartSubtotalEl.textContent = "$0.00";
+        return;
+      }
+
+      let subtotal = 0;
+      cartItemsEl.innerHTML = entries
+        .map(([id, qty]) => {
+          const p = PRODUCTS.find((item) => item.id === Number(id));
+          if (!p) return "";
+          subtotal += p.price * qty;
+          return `
+            <div class="cart-item">
+              <div>
+                <div style="font-weight:600;">${p.emoji} ${p.name}</div>
+                <div style="font-size:0.84rem; color:var(--muted);">$${(p.price * qty).toFixed(2)}</div>
+              </div>
+              <div class="qty-controls">
+                <button class="qty-btn" data-dec="${p.id}" type="button">−</button>
+                <span>${qty}</span>
+                <button class="qty-btn" data-inc="${p.id}" type="button">+</button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      cartSubtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+
+      cartItemsEl.querySelectorAll("[data-dec]").forEach((b) =>
+        b.addEventListener("click", () => updateQty(Number(b.dataset.dec), -1))
+      );
+      cartItemsEl.querySelectorAll("[data-inc]").forEach((b) =>
+        b.addEventListener("click", () => updateQty(Number(b.dataset.inc), 1))
+      );
+    }
+
+    function openCart() {
+      renderCart();
+      cartBackdrop.classList.add("open");
+    }
+
+    function closeCart() {
+      cartBackdrop.classList.remove("open");
+    }
+
+    document.getElementById("openCartBtn").addEventListener("click", openCart);
+    document.getElementById("closeCartBtn").addEventListener("click", closeCart);
+    cartBackdrop.addEventListener("click", (e) => {
+      if (e.target === cartBackdrop) closeCart();
+    });
+
+    document.getElementById("shopNowBtn").addEventListener("click", () => {
+      document.getElementById("catalogControls").scrollIntoView({ behavior: "smooth" });
+    });
+
+    searchEl.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderProducts();
+    });
+
+    document.getElementById("checkoutBtn").addEventListener("click", () => {
+      if (!Object.keys(cart).length) {
+        showToast("Add items before checking out");
+        return;
+      }
+      checkoutModal.classList.add("open");
+    });
+
+    document.getElementById("cancelCheckoutBtn").addEventListener("click", () => {
+      checkoutModal.classList.remove("open");
+    });
+
+    document.getElementById("checkoutForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      cart = {};
+      saveCart();
+      renderCart();
+      checkoutModal.classList.remove("open");
+      closeCart();
+      showToast("Order placed! Harvest scheduled.");
+    });
+
+    renderChips();
+    renderProducts();
+    renderCartBadge();
+  </script>
+</body>
+</html>
