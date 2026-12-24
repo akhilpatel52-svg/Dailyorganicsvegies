@@ -420,6 +420,7 @@
         </button>
       </div>
     </div>
+  <div style="text-align:center;padding:0.4rem;background:#eef3ea;font-weight:600;">Order on WhatsApp: <a href="https://wa.me/918128146802" target="_blank" rel="noopener">+91 81281 46802</a></div>
   </header>
 
   <section class="hero">
@@ -479,7 +480,7 @@
     <div class="modal" role="dialog" aria-label="Checkout">
       <h2 style="margin-bottom:0.4rem;">Delivery Details</h2>
       <p style="color:var(--muted); font-size:0.9rem; margin-bottom:1rem;">
-        Demo checkout — no real payment is processed.
+        Order WhatsApp par jayega: +91 81281 46802
       </p>
       <form id="checkoutForm">
         <div class="field">
@@ -706,12 +707,17 @@
 
     document.getElementById("checkoutForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      cart = {};
-      saveCart();
-      renderCart();
+      const name=document.getElementById("customerName").value;
+      const addr=document.getElementById("customerAddress").value;
+      const slot=document.getElementById("deliverySlot").value;
+      let lines=["Daily Organic Order","Name: "+name,"Address: "+addr,"Delivery: "+slot,""];
+      let total=0;
+      Object.entries(cart).forEach(([id,qty])=>{const pr=PRODUCTS.find(x=>x.id==id); if(pr){lines.push(pr.name+" ("+pr.unit+") x "+qty+" = $"+(pr.price*qty).toFixed(2)); total+=pr.price*qty;}});
+      lines.push("","Total: $"+total.toFixed(2));
+      window.open("https://wa.me/918128146802?text="+encodeURIComponent(lines.join("\n")),"_blank");
       checkoutModal.classList.remove("open");
       closeCart();
-      showToast("Order placed! Harvest scheduled.");
+      showToast("WhatsApp par order bhej do");
     });
 
     renderChips();
