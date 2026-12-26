@@ -44,7 +44,8 @@ section.panel{background:#fff;border:1px solid #c8e6c9;border-radius:18px;overfl
 .panelbody{padding:16px}.hintbox{background:#fff8e1;border:1px solid #f0c040;border-radius:12px;padding:11px;font-weight:700;margin-bottom:12px}
 .okbox{background:#e8f5e9;border:1px solid #8fd694;border-radius:12px;padding:11px;font-weight:700;margin-bottom:12px}
 .cartrow{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #eee;align-items:center}
-.qty{display:flex;align-items:center;gap:6px}.qty button{width:30px;height:30px;border-radius:8px;border:1px solid #5cb85c;background:#fff;font-weight:800}
+.qty{display:flex;align-items:center;gap:6px}.qty button{width:30px;height:30px;border-radius:8px;border:1px solid #5cb85c;background:#fff;font-weight:700}
+.cartrow{font-weight:600}.cartrow b{font-weight:600}.qty b{font-weight:600}.cartrow .lineamt{font-weight:700}.totals{font-weight:600}.totals b{font-weight:700}
 .totals{background:#f7f7f7;border:1px solid #ddd;border-radius:12px;padding:13px;margin:14px 0}
 .totals div{display:flex;justify-content:space-between;padding:3px 0}.grand{font-size:19px;font-weight:800;border-top:1px solid #bbb;margin-top:7px;padding-top:9px!important}
 .pay{display:flex;gap:10px;margin:12px 0}.pay label{flex:1;border:2px solid #8fd694;border-radius:12px;padding:12px;font-weight:800;text-align:center;background:#fff}
@@ -53,6 +54,21 @@ section.panel{background:#fff;border:1px solid #c8e6c9;border-radius:18px;overfl
 .extrabox .hi{display:block;font-size:15px;margin-top:8px}.extrabox .ph{display:block;margin-top:10px;font-size:19px}
 .extrabox .ph a{color:#000;text-decoration:underline}.extrabox .wabtn{display:block;background:#1da851;color:#fff;border:2px solid #fff;border-radius:13px;padding:13px;text-decoration:none;margin-top:12px}
 .order{border:1px solid #ddd;border-radius:14px;padding:13px;margin-bottom:12px}
+.bill{border:2px solid #57b368;border-radius:16px;padding:16px;margin-bottom:12px;background:#fff;color:#000}
+.billhead{text-align:center;border-bottom:2px dashed #57b368;padding-bottom:10px}
+.billhead .shop{font-size:20px;font-weight:800}.billhead .sub2{font-size:12px;font-weight:700}
+.billmeta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:700;padding:10px 0 2px}
+.billcust{font-size:13px;font-weight:700;padding-bottom:8px;line-height:1.6}
+.billno{background:#8fd694;border-radius:10px;text-align:center;font-weight:800;padding:8px;font-size:15px;margin:4px 0 8px}
+.statuspill{background:#8fd694;border-radius:10px;text-align:center;font-weight:800;padding:8px;font-size:14px}
+.progress{font-size:12px;font-weight:700;text-align:center;padding:8px 0;line-height:1.7}
+.billitems{border-top:1px solid #ccc}
+.billrow{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dotted #bbb;font-weight:700}
+.billrow small{font-weight:600;color:#333}
+.billtot{font-weight:700;padding-top:8px}.billtot div{display:flex;justify-content:space-between;padding:3px 0}
+.billgrand{display:flex;justify-content:space-between;padding:8px 0 2px;border-top:2px dashed #57b368;font-size:18px;font-weight:800}
+.billfoot{text-align:center;font-size:12px;font-weight:700;padding-top:10px;line-height:1.6}
+.profilelines{font-weight:700;line-height:1.9;font-size:15px}
 .steps{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}.step{font-size:12px;font-weight:700;border:1px solid #8fd694;border-radius:999px;padding:4px 8px;background:#fff}.step.done{background:#8fd694}
 .sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;max-width:720px;margin:auto}
 .sticky a{display:flex;justify-content:space-between;background:#388e3c;color:#000;text-decoration:none;font-weight:800;border-radius:16px;padding:14px 16px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
@@ -83,7 +99,7 @@ footer{text-align:center;color:#555;padding:24px}
 <body>
 <header><div class="wrap head">
  <div class="brand"><div class="logo">🌿</div><div><h1>Daily Organic</h1><div class="sub">તાજી શાકભાજી ઘરે પહોંચાડીએ (Fresh vegetables at home)</div></div></div>
- <button class="btn white" onclick="openCustomerModal(true)">📍 <span id="headerCustomerName">સરનામું (Address)</span></button>
+ <button class="btn white" id="custLoginBtn" onclick="openProfile()">👤 <span id="headerCustomerName">લોગિન (Login)</span></button>
 </div></header>
 
 <main class="wrap">
@@ -129,7 +145,7 @@ footer{text-align:center;color:#555;padding:24px}
    <div style="display:flex;gap:9px;flex-wrap:wrap;margin-bottom:12px">
     <button class="btn white" onclick="openCustomerModal(true)">સરનામું બદલો (Change Address)</button>
     <button class="btn white" onclick="getLocation()">📍 મારું લોકેશન (My Location)</button>
-    <button class="btn white" id="clearCartBtn" onclick="clearCart()">કાર્ટ ખાલી કરો (Clear)</button>
+    <button class="btn white" id="clearCartBtn" onclick="emptyCartTap()" style="display:none">🗑 કાર્ટ ખાલી કરો (Empty Cart)</button>
    </div>
    <div id="areaWarning"></div>
    <a class="btn wa" id="orderLink" href="#" onclick="return handleOrderClick(event)">💬 WhatsApp પર ઓર્ડર કરો (Order on WhatsApp)</a>
@@ -160,6 +176,15 @@ footer{text-align:center;color:#555;padding:24px}
   <div id="locationMsg" style="font-weight:700"></div>
   <button class="btn" type="submit">સેવ કરો (Save)</button>
  </form>
+</div></div>
+
+<div class="modal" id="profileModal"><div class="box">
+ <div class="boxhead"><h3>👤 પ્રોફાઇલ (Profile)</h3><button class="close" onclick="closeModal('profileModal')">×</button></div>
+ <div class="form">
+  <div class="profilelines" id="profileLines"></div>
+  <button class="btn white" onclick="editProfile()">✏️ વિગત બદલો (Edit Details)</button>
+  <button class="btn" onclick="closeModal('profileModal')">બંધ કરો (Close)</button>
+ </div>
 </div></div>
 
 <div class="modal" id="cutoffModal"><div class="box">
@@ -359,9 +384,16 @@ function addToCart(id){
  saveCart();renderCart();toast("✅ "+v.gu+" "+formatWeight(grams)+" ઉમેરાયું");return true;
 }
 function saveCart(){save("organic_store_cart",cart)}
-function changeCount(idx,d){var i=cart[idx];if(!i)return;i.qtyCount=(i.qtyCount||1)+d;if(i.qtyCount<=0)cart.splice(idx,1);saveCart();renderCart()}
-function removeItem(idx){cart.splice(idx,1);saveCart();renderCart()}
+function changeCount(idx,d){var i=cart[idx];if(!i)return;disarmEmptyCart();i.qtyCount=(i.qtyCount||1)+d;if(i.qtyCount<=0)cart.splice(idx,1);saveCart();renderCart()}
+function removeItem(idx){disarmEmptyCart();cart.splice(idx,1);saveCart();renderCart()}
 function clearCart(){cart=[];addingToOrderId=null;saveCart();renderCart();toast("કાર્ટ ખાલી થયું. (Cart cleared.)")}
+var emptyCartArmed=false,emptyCartTimer=null;
+function disarmEmptyCart(){emptyCartArmed=false;clearTimeout(emptyCartTimer);var b=$("clearCartBtn");if(b)b.textContent="🗑 કાર્ટ ખાલી કરો (Empty Cart)"}
+function emptyCartTap(){
+ if(!cart.length){toast("કાર્ટ પહેલેથી ખાલી છે. (Cart is already empty.)");return}
+ if(!emptyCartArmed){emptyCartArmed=true;var b=$("clearCartBtn");if(b)b.textContent="⚠️ ફરી દબાવો (Tap again to empty)";clearTimeout(emptyCartTimer);emptyCartTimer=setTimeout(disarmEmptyCart,4000);return}
+ disarmEmptyCart();clearCart();
+}
 function cartTotals(){
  var items=0,grams=0,sub=0;
  cart.forEach(function(i){var v=vegById(i.id),c=i.qtyCount||1,g=i.grams*c;items+=c;grams+=g;sub+=calc(v?v.price:0,g)});
@@ -377,6 +409,7 @@ function renderCart(){
  $("summaryDelivery").textContent=t.totalGrams===0?"₹0":(t.deliveryCharge===0?"₹0 (FREE)":"₹"+t.deliveryCharge);
  $("summaryGrandTotal").textContent="₹"+t.grandTotal;
  $("stickyCartBar").style.display=cart.length?"block":"none";
+ var ecb=$("clearCartBtn");if(ecb)ecb.style.display=cart.length?"":"none";
  $("stickyCount").textContent=t.totalItems+" આઇટમ";$("stickyWeight").textContent=formatWeight(t.totalGrams);$("stickyTotal").textContent="₹"+t.grandTotal;
  var ab=$("addingBox");
  if(addingToOrderId){ab.style.display="block";ab.innerHTML='તમે અગાઉના ઓર્ડરમાં આઇટમ ઉમેરી રહ્યા છો. <button class="btn white" onclick="cancelAdding()">રદ કરો (Cancel)</button>'}
@@ -391,7 +424,7 @@ function renderCart(){
    var v=vegById(i.id),c=i.qtyCount||1,g=i.grams*c;
    return '<div class="cartrow"><div><b>'+esc(i.gu||(v&&v.gu))+'</b> <span style="color:#555">('+esc(i.en||(v&&v.en))+')</span><br><small>'+formatWeight(i.grams)+' × '+c+' = '+formatWeight(g)+'</small></div>'
    +'<div class="qty"><button onclick="changeCount('+idx+',-1)">−</button><b>'+c+'</b><button onclick="changeCount('+idx+',1)">+</button></div>'
-   +'<b>₹'+calc(v?v.price:0,g)+'</b><button class="btn white" onclick="removeItem('+idx+')" aria-label="Remove">×</button></div>';
+   +'<span class="lineamt">₹'+calc(v?v.price:0,g)+'</span><button class="btn white" onclick="removeItem('+idx+')" aria-label="Remove">×</button></div>';
   }).join("");
  }
  updateCustomerUI();updateOrderLink();
@@ -405,6 +438,14 @@ function openCustomerModal(allowClose){
  $("locationMsg").textContent=customer&&customer.location?"📍 લોકેશન સેવ છે. (Location saved.)":"";
  openModal("customerModal");
 }
+function openProfile(){
+ if(!customer||!customer.name||!customer.phone){openCustomerModal(true);return}
+ var code=customer.code||ensureCustomerCode(customer.phone);customer.code=code;
+ $("profileLines").innerHTML="Code: "+esc(code)+"<br>Name: "+esc(customer.name)+"<br>Number: "+esc(customer.phone)
+  +"<br>Address: "+esc(customer.address||"")+"<br>Pincode: "+esc(customer.pincode||"");
+ openModal("profileModal");
+}
+function editProfile(){closeModal("profileModal");openCustomerModal(true)}
 function saveCustomerDetails(e){
  e.preventDefault();
  var name=$("custName").value.trim(),phone=$("custPhone").value.trim(),address=$("custAddress").value.trim(),pin=$("custPincode").value.trim();
@@ -423,11 +464,11 @@ function updateCustomerUI(){
  var h=$("headerCustomerName"),p=$("previewCustomerInfo");
  if(customer&&customer.name){
   var code=customer.code||ensureCustomerCode(customer.phone);customer.code=code;
-  h.textContent=customer.name;
+  h.textContent="Profile";
   p.innerHTML="📍 <b>"+esc(customer.name)+"</b> (કોડ/Code: "+esc(code)+") • 📞 "+esc(customer.phone)+"<br>"+esc(customer.address)+" — "+esc(customer.pincode||"")
    +(customer.location?'<br><a href="'+esc(customer.location)+'" target="_blank" rel="noopener">📍 લોકેશન (Location)</a>':"");
   $("areaWarning").innerHTML=customer.pincode&&!areaOk(customer.pincode)?areaMessage():"";
- }else{h.textContent="સરનામું (Address)";p.textContent="કૃપા કરીને નામ, મોબાઇલ, સરનામું અને પિનકોડ નાખો. (Please add your details.)";$("areaWarning").innerHTML=""}
+ }else{h.textContent="લોગિન (Login)";p.textContent="કૃપા કરીને નામ, મોબાઇલ, સરનામું અને પિનકોડ નાખો. (Please add your details.)";$("areaWarning").innerHTML=""}
 }
 function getLocation(){
  if(!navigator.geolocation){toast("આ ફોનમાં લોકેશન મળતું નથી. (Location not available.)");return}
@@ -449,12 +490,44 @@ function normalizeOrder(o,idx){
 }
 function orderItemsFromCart(){
  return cart.map(function(i){var v=vegById(i.id),c=i.qtyCount||1,g=i.grams*c;
-  return{id:i.id,gu:i.gu||(v&&v.gu),en:i.en||(v&&v.en),grams:g,weight:formatWeight(g),price:calc(v?v.price:0,g)}});
+  return{id:i.id,gu:i.gu||(v&&v.gu),en:i.en||(v&&v.en),grams:g,unitGrams:i.grams,qtyCount:c,weight:formatWeight(g),price:calc(v?v.price:0,g)}});
+}
+function billNoFor(order,all){
+ all=all||getOrders().map(normalizeOrder);
+ var d=new Date(order.ts||Date.parse(order.date)||Date.now());
+ var same=all.filter(function(o){var x=new Date(o.ts);return x.getDate()===d.getDate()&&x.getMonth()===d.getMonth()&&x.getFullYear()===d.getFullYear()}).sort(function(a,b){return a.ts-b.ts});
+ var idx=same.findIndex(function(o){return o.id===order.id});
+ if(idx<0)idx=same.length;
+ return String(idx+1).padStart(2,"0");
+}
+var PROGRESS_LABELS=["Order Mila","Confirm","Pack","Nikal Gaya","Mil Gaya"];
+function progressLine(status){var cur=STATUSES.indexOf(status);if(cur<0)cur=0;
+ return PROGRESS_LABELS.map(function(s,i){return s+" "+(i<=cur?"●":"○")}).join("━━ ")}
+function billCard(o,all,admin){
+ var c=o.customer||{};
+ var cust="ગ્રાહક (Customer): "+esc(c.name||"")+" (Code "+esc(o.code||"")+")";
+ if(admin)cust+="<br>📞 "+esc(c.phone||"")+"<br>"+esc(c.address||"")+" — "+esc(c.pincode||"");
+ cust+="<br>ડિલિવરી (Delivery): "+(o.deliveryDay==="tomorrow"?"કાલે (Tomorrow)":"આજે (Today)");
+ return '<div class="bill"><div class="billhead"><div class="shop">🌿 Daily Organic</div>'
+ +'<div class="sub2">Fresh Vegetables • Bopal, Ahmedabad</div><div class="sub2">📞 81281 46802</div></div>'
+ +'<div class="billmeta"><span>Order: '+esc(o.id)+'</span><span>'+esc(o.date)+'</span></div>'
+ +'<div class="billcust">'+cust+'</div>'
+ +'<div class="billno">બિલ નં. (Bill No) - '+billNoFor(o,all)+'</div>'
+ +'<div class="statuspill">✅ '+esc(STATUS_GU[o.status]||o.status)+' ('+esc(o.status)+')</div>'
+ +'<div class="progress">'+progressLine(o.status)+'</div>'
+ +'<div class="billitems">'+o.items.map(function(i){
+    var small=(i.unitGrams&&i.qtyCount)?formatWeight(i.unitGrams)+" × "+i.qtyCount+" = "+esc(i.weight):esc(i.weight);
+    return '<div class="billrow"><span>'+esc(i.gu)+' ('+esc(i.en)+')<br><small>'+small+'</small></span><span>₹'+i.price+'</span></div>'}).join("")+'</div>'
+ +'<div class="billtot"><div><span>શાકભાજી (Vegetables)</span><span>₹'+o.subtotal+'</span></div>'
+ +'<div><span>ડિલિવરી (Delivery)</span><span>'+(o.deliveryCharge===0?"FREE":"₹"+o.deliveryCharge)+'</span></div></div>'
+ +'<div class="billgrand"><span>કુલ (Total) • '+esc(o.payment||"COD")+'</span><span>₹'+o.grandTotal+'</span></div>'
+ +'<div class="billfoot">🙏 આભાર! (Thank you!)<br>બીજી શાકભાજી જોઈએ તો WhatsApp કરો: 81281 46802</div></div>';
 }
 function buildOrderMessage(order,isAddon){
  var lines=[];
  lines.push(isAddon?"*🌿 Daily Organic — ઓર્ડરમાં આઇટમ ઉમેરો (Add Items)*":"*🌿 Daily Organic — નવો ઓર્ડર (New Order)*");
  lines.push("------------------------");
+ lines.push("*બિલ નં. (Bill No) - "+billNoFor(order)+"*");
  lines.push("*ગ્રાહક કોડ (Customer Code):* "+(order.code||""));
  lines.push("*નામ (Name):* "+order.customer.name);
  lines.push("*મોબાઇલ (Mobile):* "+order.customer.phone);
@@ -546,17 +619,14 @@ function statusSteps(status){
  return '<div class="steps">'+STATUSES.map(function(s,i){return '<span class="step'+(i<=cur?" done":"")+'">'+STATUS_GU[s]+' ('+s+')</span>'}).join("")+'</div>';
 }
 function renderMyOrders(){
- var orders=getOrders().map(normalizeOrder).slice().reverse();
+ var all=getOrders().map(normalizeOrder),orders=all.slice().reverse();
  $("myOrdersCount").textContent=orders.length;
  if(!orders.length){$("myOrdersList").innerHTML='<p style="text-align:center;color:#666">હજી કોઈ ઓર્ડર નથી. (No orders yet.)</p>';return}
  $("myOrdersList").innerHTML=orders.map(function(o,idx){
   var canAdd=["Order Mila","Confirm"].indexOf(o.status)>=0;
-  return '<div class="order"><div style="display:flex;justify-content:space-between"><span>'+esc(o.date)+'</span><b>₹'+o.grandTotal+'</b></div>'
-  +'<div style="margin-top:7px">'+o.items.map(function(i){return esc(i.gu)+" ("+esc(i.en)+") - "+esc(i.weight)+" = ₹"+i.price}).join("<br>")+'</div>'
-  +'<div style="color:#555;margin-top:6px">ડિલિવરી: '+(o.deliveryCharge===0?"FREE":"₹"+o.deliveryCharge)+' • વજન: '+esc(o.totalWeight)+' • ચુકવણી: '+esc(o.payment||"COD")+'</div>'
-  +statusSteps(o.status)
-  +(canAdd?'<button class="btn white" onclick="startAdding(\''+o.id+'\')">＋ આ ઓર્ડરમાં આઇટમ ઉમેરો (Add Items)</button>':'')
-  +'</div>'+(idx===0?extraBox():"");
+  return billCard(o,all,false)
+  +(canAdd?'<button class="btn white" style="margin-bottom:12px" onclick="startAdding(\''+o.id+'\')">＋ આ ઓર્ડરમાં આઇટમ ઉમેરો (Add Items)</button>':'')
+  +(idx===0?extraBox():"");
  }).join("");
 }
 function startAdding(id){addingToOrderId=id;renderCart();document.getElementById("catalog").scrollIntoView({behavior:"smooth"});toast("શાકભાજી પસંદ કરીને કાર્ટમાં ઉમેરો.")}
@@ -594,14 +664,12 @@ function listedOrders(){
  return orders.slice().reverse();
 }
 function renderAdminOrders(){
- var orders=listedOrders();
+ var orders=listedOrders(),all=getOrders().map(normalizeOrder);
  $("adminOrders").innerHTML=orders.length?orders.map(function(o){
-  return '<div class="order"><b>'+esc(o.customer?o.customer.name:"")+'</b> (કોડ '+(o.code||"")+') • '+esc(o.date)+'<br>'
-  +o.items.map(function(i){return esc(i.gu)+" "+esc(i.weight)+" ₹"+i.price}).join("<br>")
-  +'<br><b>કુલ ₹'+o.grandTotal+'</b> • '+esc(o.payment||"COD")
-  +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:9px"><select style="width:auto" onchange="setOrderStatus(\''+o.id+'\',this.value)">'
+  return billCard(o,all,true)
+  +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 14px"><select style="width:auto" onchange="setOrderStatus(\''+o.id+'\',this.value)">'
   +STATUSES.map(function(s){return '<option'+(s===o.status?" selected":"")+'>'+s+'</option>'}).join("")
-  +'</select><button class="btn white" onclick="printOneOrder(\''+o.id+'\')">🖨️ પ્રિન્ટ</button></div></div>';
+  +'</select><button class="btn white" onclick="printOneOrder(\''+o.id+'\')">🖨️ પ્રિન્ટ (Print)</button></div>';
  }).join(""):'<p>કોઈ ઓર્ડર નથી. (No orders.)</p>';
 }
 function setOrderStatus(id,status){
@@ -663,7 +731,8 @@ function saveSettings(e){
  persistSettings();renderCart();toast("✅ સેટિંગ્સ સેવ થઈ.");return false;
 }
 function printBlock(o){
- return '<div class="pr"><h2>Daily Organic</h2><p style="text-align:center">બોપલ, અમદાવાદ 380058 • 📞 81281 46802</p>'
+ return '<div class="pr"><h2>Daily Organic</h2><p style="text-align:center">Fresh Vegetables • Bopal, Ahmedabad • 📞 81281 46802</p>'
+ +'<p style="text-align:center"><b>બિલ નં. (Bill No) - '+billNoFor(o)+'</b></p>'
  +'<p><b>ગ્રાહક:</b> '+esc(o.customer?o.customer.name:"")+' (કોડ '+(o.code||"")+')<br><b>મોબાઇલ:</b> '+esc(o.customer?o.customer.phone:"")
  +'<br><b>સરનામું:</b> '+esc(o.customer?o.customer.address:"")+' — '+esc(o.customer?o.customer.pincode:"")+'<br><b>તારીખ:</b> '+esc(o.date)+'</p>'
  +'<table><tr><th>શાકભાજી</th><th>વજન</th><th>કિંમત</th></tr>'
