@@ -139,7 +139,6 @@ footer{text-align:center;color:#555;padding:24px}
  <section class="panel" id="cartSection">
   <div class="panelhead"><span>🛒 તમારું કાર્ટ (Your Cart)</span><span id="cartItemCountBadge">0</span></div>
   <div class="panelbody">
-   <div id="addingBox" class="okbox" style="display:none"></div>
    <div id="deliveryPromptBox"></div>
    <div id="cartItemsList"></div>
    <div class="totals">
@@ -165,9 +164,9 @@ footer{text-align:center;color:#555;padding:24px}
   </div>
  </section>
 
- <section class="panel" id="myOrdersSection">
-  <div class="panelhead"><span>🧾 મારા ઓર્ડર (My Orders)</span><span id="myOrdersCount">0</span></div>
-  <div class="panelbody" id="myOrdersList"></div>
+ <section class="panel" id="orderDoneSection" style="display:none">
+  <div class="panelhead"><span>✅ ઓર્ડર મોકલ્યો (Order Sent)</span></div>
+  <div class="panelbody" id="orderDoneBox"></div>
  </section>
 
  <footer>🌿 Daily Organic — બોપલ, અમદાવાદ 380058</footer>
@@ -430,9 +429,6 @@ function renderCart(){
  $("stickyCartBar").style.display=cart.length?"block":"none";
  var ecb=$("clearCartBtn");if(ecb)ecb.style.display=cart.length?"":"none";
  $("stickyCount").textContent=t.totalItems+" આઇટમ";$("stickyWeight").textContent=formatWeight(t.totalGrams);$("stickyTotal").textContent="₹"+t.grandTotal;
- var ab=$("addingBox");
- if(addingToOrderId){ab.style.display="block";ab.innerHTML='તમે અગાઉના ઓર્ડરમાં આઇટમ ઉમેરી રહ્યા છો. <button class="btn white" onclick="cancelAdding()">રદ કરો (Cancel)</button>'}
- else ab.style.display="none";
  var pb=$("deliveryPromptBox");
  if(!cart.length){pb.innerHTML="";$("cartItemsList").innerHTML='<p style="text-align:center;color:#666">🧺 કાર્ટ ખાલી છે. ઉપરથી શાકભાજી ઉમેરો.<br>(Cart is empty.)</p>'}
  else{
@@ -448,7 +444,6 @@ function renderCart(){
  }
  updateCustomerUI();updateOrderLink();
 }
-function cancelAdding(){addingToOrderId=null;renderCart()}
 
 function openModal(id){$(id).classList.add("open")} function closeModal(id){$(id).classList.remove("open")}
 function openCustomerModal(allowClose){
@@ -603,8 +598,7 @@ function finalizeOrder(){
  }else{order=makeOrderObject();orders.push(order)}
  saveOrders(orders);
  var url=whatsappUrl(buildOrderMessage(order,isAddon));
- cart=[];addingToOrderId=null;cutoffConfirmed=false;saveCart();renderCart();renderMyOrders();
- document.getElementById("myOrdersSection").scrollIntoView({behavior:"smooth"});
+ cart=[];addingToOrderId=null;cutoffConfirmed=false;saveCart();renderCart();showOrderDone(order,orders);
  return url;
 }
 function handleOrderClick(e){
@@ -633,22 +627,16 @@ function extraBox(){
  +'<span class="ph">📞 <a href="tel:+918128146802">81281 46802</a></span>'
  +'<a class="wabtn" href="https://wa.me/918128146802">WhatsApp par message karo</a></div>';
 }
-function statusSteps(status){
- var cur=STATUSES.indexOf(status);
- return '<div class="steps">'+STATUSES.map(function(s,i){return '<span class="step'+(i<=cur?" done":"")+'">'+STATUS_GU[s]+' ('+s+')</span>'}).join("")+'</div>';
+function showOrderDone(order,all){
+ var sec=$("orderDoneSection"),box=$("orderDoneBox");if(!sec||!box)return;
+ box.innerHTML='<div class="okbox" style="text-align:center;font-size:17px">✅ તમારો ઓર્ડર મોકલ્યો છે. (Your order is sent.)<br>'
+ +'<b>બિલ નં. (Bill No) - '+billNoFor(order,all)+'</b><br>'
+ +'કુલ (Total): ₹'+order.grandTotal+' • '+esc(order.payment||"COD")+'<br>'
+ +'ડિલિવરી (Delivery): '+(order.deliveryDay==="tomorrow"?"કાલે (Tomorrow)":"આજે (Today)")+'</div>'
+ +extraBox();
+ sec.style.display="block";
+ sec.scrollIntoView({behavior:"smooth"});
 }
-function renderMyOrders(){
- var all=getOrders().map(normalizeOrder),orders=all.slice().reverse();
- $("myOrdersCount").textContent=orders.length;
- if(!orders.length){$("myOrdersList").innerHTML='<p style="text-align:center;color:#666">હજી કોઈ ઓર્ડર નથી. (No orders yet.)</p>';return}
- $("myOrdersList").innerHTML=orders.map(function(o,idx){
-  var canAdd=["Order Mila","Confirm"].indexOf(o.status)>=0;
-  return billCard(o,all,false)
-  +(canAdd?'<button class="btn white" style="margin-bottom:12px" onclick="startAdding(\''+o.id+'\')">＋ આ ઓર્ડરમાં આઇટમ ઉમેરો (Add Items)</button>':'')
-  +(idx===0?extraBox():"");
- }).join("");
-}
-function startAdding(id){addingToOrderId=id;renderCart();document.getElementById("catalog").scrollIntoView({behavior:"smooth"});toast("શાકભાજી પસંદ કરીને કાર્ટમાં ઉમેરો.")}
 
 /* Admin — PIN gated, device-local until database.
    Clean panel: while Admin (login or panel) is open, shop elements are hidden. */
@@ -710,7 +698,7 @@ function setOrderStatus(id,status){
  var orders=getOrders().map(normalizeOrder),o=orders.find(function(x){return x.id===id});
  if(o&&STATUSES.indexOf(status)>=0){
   o.status=status;saveOrders(orders);
-  renderAdminOrders();renderMyOrders();
+  renderAdminOrders();
   toast("સ્ટેટસ બદલાયું: "+STATUS_GU[status]+" ("+STATUS_EN[status]+")");
  }
 }
@@ -803,7 +791,7 @@ function init(){
  loadData();
  var d=new Date();
  $("todayRate").textContent="આજનો ભાવ (Today's Rate) — "+d.toLocaleDateString("gu-IN",{day:"numeric",month:"long",year:"numeric"});
- renderBanners();startSlides();renderVegetables();renderCart();renderMyOrders();
+ renderBanners();startSlides();renderVegetables();renderCart();
  var wantAdmin=/(?:[?&]admin=1(?:&|$))/.test(location.search||"")||location.hash==="#admin";
  if(wantAdmin)openAdminPin();
  else if(!customer||!customer.phone||!customer.address||!customer.pincode)openCustomerModal(false);
